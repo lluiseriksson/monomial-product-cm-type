@@ -1,0 +1,54 @@
+{
+  "schema": "gem200_hp50_v1",
+  "dps": 50,
+  "cases": [
+    {
+      "name": "asym_2d_k2",
+      "d": 2,
+      "k": 2,
+      "phi_star": "0.0",
+      "max_kkt_residual": "0.0",
+      "coercive_far_value": "-19.3068528194401"
+    },
+    {
+      "name": "cyclic_3d_124",
+      "d": 3,
+      "k": 3,
+      "phi_star": "0.0",
+      "max_kkt_residual": "0.0",
+      "coercive_far_value": "-14.3068528194401"
+    },
+    {
+      "name": "skewed_3d_prime",
+      "d": 3,
+      "k": 3,
+      "phi_star": "0.0",
+      "max_kkt_residual": "0.0",
+      "coercive_far_value": "-13.9013877113319"
+    },
+    {
+      "name": "nonuniform_tie_2d_k3",
+      "d": 2,
+      "k": 3,
+      "phi_star": "1.4451858789480823461",
+      "max_kkt_residual": "0.0",
+      "coercive_far_value": "-27.515093350212"
+    },
+    {
+      "name": "mixed_3d_k3",
+      "d": 3,
+      "k": 3,
+      "phi_star": "2.0794415416798359283",
+      "max_kkt_residual": "0.0",
+      "coercive_far_value": "-12.9205584583202"
+    },
+    {
+      "name": "cyclic_4d_k4",
+      "d": 4,
+      "k": 4,
+      "phi_star": "0.0",
+      "max_kkt_residual": "0.0",
+      "coercive_far_value": "-13.3333333333333"
+    }
+  ]
+}

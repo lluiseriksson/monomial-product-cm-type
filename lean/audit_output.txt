@@ -1,0 +1,30 @@
+'MonomialProductCMType.pure_power_product_min' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.irred_off_diag_bound' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.huneke_selector_injective' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.card_le_of_injective_fin' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.huneke_monomial_type_ge_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonomialProductCMType.ci_eq_forward_inclusion' depends on axioms: [propext]
+'MonomialProductCMType.ci_eq_necessity_no_two_lt' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.ci_eq_necessity_no_two_gt' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.ci_eq_sufficiency' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.wdot_mono' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.wdot_strict_mono' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.weighted_min_is_minimal' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.sumFin_pos_of_exists' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.positive_support_sum' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.corner_lifting_step' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.corner_lifting_injective' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.binom_k2_identity' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.binom_k3_identity' depends on axioms: [propext, Quot.sound]
+'MonomialProductCMType.thm13_k2_interior_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonomialProductCMType.thm13_pure_power_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonomialProductCMType.cert_B5_exact_decomp' does not depend on any axioms
+'MonomialProductCMType.cert_B6_exact_decomp' does not depend on any axioms
+'MonomialProductCMType.cert_B7_full_support_minimal' does not depend on any axioms
+'MonomialProductCMType.cert_B9_full_support_minimal' does not depend on any axioms
+'MonomialProductCMType.cert_B10_full_support_minimal' does not depend on any axioms
+'MonomialProductCMType.cert_B13_full_support_minimal' does not depend on any axioms
+'MonomialProductCMType.cert_B2_skewed_2d_k3' does not depend on any axioms
+'MonomialProductCMType.cert_B3_same_slope_unequal' does not depend on any axioms
+'MonomialProductCMType.cert_B4_on_segment_mixed' does not depend on any axioms
+'MonomialProductCMType.cert_B11_ci_eq_n4' does not depend on any axioms

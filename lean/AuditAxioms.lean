@@ -1,0 +1,32 @@
+import MonomialProductCMType
+
+#print axioms MonomialProductCMType.pure_power_product_min
+#print axioms MonomialProductCMType.irred_off_diag_bound
+#print axioms MonomialProductCMType.huneke_selector_injective
+#print axioms MonomialProductCMType.card_le_of_injective_fin
+#print axioms MonomialProductCMType.huneke_monomial_type_ge_n
+#print axioms MonomialProductCMType.ci_eq_forward_inclusion
+#print axioms MonomialProductCMType.ci_eq_necessity_no_two_lt
+#print axioms MonomialProductCMType.ci_eq_necessity_no_two_gt
+#print axioms MonomialProductCMType.ci_eq_sufficiency
+#print axioms MonomialProductCMType.wdot_mono
+#print axioms MonomialProductCMType.wdot_strict_mono
+#print axioms MonomialProductCMType.weighted_min_is_minimal
+#print axioms MonomialProductCMType.sumFin_pos_of_exists
+#print axioms MonomialProductCMType.positive_support_sum
+#print axioms MonomialProductCMType.corner_lifting_step
+#print axioms MonomialProductCMType.corner_lifting_injective
+#print axioms MonomialProductCMType.binom_k2_identity
+#print axioms MonomialProductCMType.binom_k3_identity
+#print axioms MonomialProductCMType.thm13_k2_interior_strict
+#print axioms MonomialProductCMType.thm13_pure_power_step
+#print axioms MonomialProductCMType.cert_B5_exact_decomp
+#print axioms MonomialProductCMType.cert_B6_exact_decomp
+#print axioms MonomialProductCMType.cert_B7_full_support_minimal
+#print axioms MonomialProductCMType.cert_B9_full_support_minimal
+#print axioms MonomialProductCMType.cert_B10_full_support_minimal
+#print axioms MonomialProductCMType.cert_B13_full_support_minimal
+#print axioms MonomialProductCMType.cert_B2_skewed_2d_k3
+#print axioms MonomialProductCMType.cert_B3_same_slope_unequal
+#print axioms MonomialProductCMType.cert_B4_on_segment_mixed
+#print axioms MonomialProductCMType.cert_B11_ci_eq_n4

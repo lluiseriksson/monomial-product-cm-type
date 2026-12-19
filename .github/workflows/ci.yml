@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: pip install pytest mpmath
+      - name: Run zero-float verifier and AST audit
+        run: |
+          python verify/verify_zero_float.py
+          python verify/ast_audit.py
+      - name: Run 50-digit mpmath check
+        run: python verify/hp_check.py
+      - name: Run TeX parity check
+        run: python verify/check_tex_parity.py
+      - name: Run pytest with -W error
+        run: pytest -W error -v
+      - name: Verify SHA256SUMS
+        run: sha256sum -c SHA256SUMS
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build, audit axioms, and run fresh leanchecker
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean AuditAxioms.lean
+          lake env leanchecker --fresh MonomialProductCMType
