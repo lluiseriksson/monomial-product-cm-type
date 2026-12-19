@@ -1,4 +1,4 @@
-"""Exact zero-float integer and Fraction verification for Theorems 1.1 through 1.6.
+"""Exact zero-float integer verification for Theorems 1.1 through 1.6.
 
 Strictly zero float, complex, or bare division operations (enforced by verify/ast_audit.py).
 Outputs verify/results.json with complete explicit benchmark definitions and exhaustive censuses.
@@ -9,7 +9,6 @@ from __future__ import annotations
 import itertools
 import json
 import os
-from fractions import Fraction
 
 
 def minimize(gens):
@@ -346,7 +345,7 @@ def main():
         ("B6", 3, 2, "CI gt (1,2,3),(2,3,4)", [((1, 0, 0), (0, 2, 0), (0, 0, 3)), ((2, 0, 0), (0, 3, 0), (0, 0, 4))]),
         ("B7", 3, 3, "cyclic (1,1,5)", [((1, 0, 0), (0, 1, 0), (0, 0, 5)), ((1, 0, 0), (0, 5, 0), (0, 0, 1)), ((5, 0, 0), (0, 1, 0), (0, 0, 1))]),
         ("B8", 3, 3, "cyclic (1,2,4)", [((1, 0, 0), (0, 2, 0), (0, 0, 4)), ((2, 0, 0), (0, 4, 0), (0, 0, 1)), ((4, 0, 0), (0, 1, 0), (0, 0, 2))]),
-        ("B9", 3, 3, "generic (2,3,5) perm", [((2, 0, 0), (0, 3, 0), (0, 0, 5)), ((3, 0, 0), (0, 7, 0), (0, 0, 2)), ((5, 0, 0), (0, 2, 0), (0, 0, 3))]),
+        ("B9", 3, 3, "skewed CI triple", [((2, 0, 0), (0, 3, 0), (0, 0, 5)), ((3, 0, 0), (0, 7, 0), (0, 0, 2)), ((5, 0, 0), (0, 2, 0), (0, 0, 3))]),
         ("B10", 3, 3, "mixed xy, xz, yz", [((2, 0, 0), (0, 2, 0), (0, 0, 2), (1, 1, 0)), ((2, 0, 0), (0, 2, 0), (0, 0, 2), (1, 0, 1)), ((2, 0, 0), (0, 2, 0), (0, 0, 2), (0, 1, 1))]),
         ("B11", 4, 2, "CI eq (1,1,2,2),(1,1,1,2)", [((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2)), ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 2))]),
         ("B12", 4, 3, "CI cyclic (1,1,1,3)", [

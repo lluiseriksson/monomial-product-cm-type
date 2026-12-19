@@ -36,7 +36,7 @@ def InCIProd {n : Nat} (a b v : Fin n → Nat) : Prop :=
 def ciMinComp {n : Nat} (a b : Fin n → Nat) (i : Fin n) : Fin n → Nat :=
   fun k => if k = i then a k + b k else Nat.min (a k) (b k)
 
-/-! ## Section 1: Universal All-n Proof of Theorem 1.1 (Huneke's Monomial Question) -/
+/-! ## Section 1: Combinatorial Implications Used in Theorem 1.1 (Huneke's Monomial Question) -/
 
 /-- Exact pure-power exponent threshold for a product of two monomial ideals. -/
 theorem pure_power_product_min {n : Nat} (a b : Fin n → Nat) (i : Fin n) (c : Nat)
@@ -178,7 +178,7 @@ theorem huneke_monomial_type_ge_n {n r : Nat}
   have ht : ∀ i : Fin n, c (t i) i = a i + b i := fun i => Classical.choose_spec (hdiag i)
   exact card_le_of_injective_fin t (huneke_selector_injective a b c t ha hb hpos ht hmem)
 
-/-! ## Section 2: Universal All-n Proof of Theorem 1.2 (Complete-Intersection Equality iff) -/
+/-! ## Section 2: Combinatorial Implications Used in Theorem 1.2 (CI Equality iff) -/
 
 /-- Theorem 1.2 (Forward inclusion): every monomial in I(a)*I(b) belongs to every Q_i^{min}. -/
 theorem ci_eq_forward_inclusion {n : Nat} (a b v : Fin n → Nat)
@@ -423,7 +423,7 @@ theorem wdot_strict_mono : ∀ {d : Nat} (w u v : Fin d → Nat),
         omega
 
 /-- Theorem 1.4 (Minimality Lemma): any element minimizing wdot w over L (for w > 0)
-    cannot be properly divided by any element of L, hence belongs to G(L). -/
+    cannot be properly divided by any element of L, (when combined separately with the membership hypothesis L u, this gives u in G(L)). -/
 theorem weighted_min_is_minimal {d : Nat} (L : (Fin d → Nat) → Prop)
     (w u : Fin d → Nat)
     (hw : ∀ i : Fin d, 0 < w i)
@@ -586,7 +586,7 @@ theorem thm13_k2_interior_strict (a1 b1 a2 b2 : Nat)
 
 /-- 2D Theorem 1.3 (all-k pure-power separation): for prefix sums of strictly positive
     exponents a_r, b_r >= 1, consecutive points P_s and P_{s+1} satisfy
-    P_{s+1,1} < P_{s,1} and P_{s,2} < P_{s+1,2}. -/
+    P_{s,1} < P_{s+1,1} and P_{s+1,2} < P_{s,2}. -/
 theorem thm13_pure_power_step (x_tail y_pref a_next b_next : Nat)
     (ha : 1 ≤ a_next) (hb : 1 ≤ b_next) :
     x_tail < x_tail + a_next ∧ y_pref < y_pref + b_next := by
@@ -692,7 +692,7 @@ theorem cert_B4_on_segment_mixed :
     G.length = 4 ∧ G.all (fun u => isMinGen G u) = true := by
   decide
 
-/-- Certificate B11: n=4 complete-intersection equality (1,1,2,2)*(1,1,1,2) has type = 4. -/
+/-- Certificate B11 (membership sample): length-4 component list Qs and 4 individual membership checks. -/
 theorem cert_B11_ci_eq_n4 :
     let Qs := [[2,1,1,2],[1,2,1,2],[1,1,3,2],[1,1,1,4]]
     Qs.length = 4 ∧ inIrredList Qs [1,0,1,0] = true ∧ inIrredList Qs [0,0,1,2] = true ∧
