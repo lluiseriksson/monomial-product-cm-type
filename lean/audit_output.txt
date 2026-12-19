@@ -28,3 +28,6 @@
 'MonomialProductCMType.cert_B3_same_slope_unequal' does not depend on any axioms
 'MonomialProductCMType.cert_B4_on_segment_mixed' does not depend on any axioms
 'MonomialProductCMType.cert_B11_ci_eq_n4' does not depend on any axioms
+'MonomialProductCMType.mixed_gen_in_all_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonomialProductCMType.proj_comparable_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MonomialProductCMType.binom_k4_identity' depends on axioms: [propext, Quot.sound]

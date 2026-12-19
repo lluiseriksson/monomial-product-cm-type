@@ -699,4 +699,94 @@ theorem cert_B11_ci_eq_n4 :
     inIrredList Qs [1,1,0,0] = true ∧ inIrredList Qs [0,1,1,0] = true := by
   decide
 
+
+/-! ## Section 7: Universal Upgrades (Arbitrary-Factor Eq, 3-Coord Pigeonhole, k=4 Binomial) -/
+
+/-- Upgraded Theorem 1.2 (all n): if u satisfies u_i < a_i for every i and
+    Q_i has diagonal c_{i,i} = a_i + b_i, then u + b_i e_i ∈ Q_i forces u ∈ Q_i. -/
+theorem mixed_gen_in_all_comp {n : Nat} (a b u : Fin n → Nat)
+    (c : Fin n → Fin n → Nat)
+    (hu_lt : ∀ i : Fin n, u i < a i)
+    (hdiag : ∀ i : Fin n, c i i = a i + b i)
+    (hmem : ∀ i : Fin n, InIrred (c i) (fun k => if k = i then u k + b i else u k)) :
+    ∀ i : Fin n, InIrred (c i) u := by
+  intro i
+  rcases hmem i with ⟨k, hk⟩
+  by_cases hki : k = i
+  · subst hki
+    simp at hk
+    have h1 := hu_lt k
+    have h2 := hdiag k
+    omega
+  · simp [hki] at hk
+    exact ⟨k, hk⟩
+
+/-- Upgraded Theorem 1.6(a) core: for any two vectors u, v in N^3, at least one of the
+    three coordinate pairs yields weakly comparable 2D projections. -/
+theorem proj_comparable_three (u0 u1 u2 v0 v1 v2 : Nat) :
+    (u0 ≤ v0 ∧ u1 ≤ v1) ∨ (v0 ≤ u0 ∧ v1 ≤ u1) ∨
+    (u0 ≤ v0 ∧ u2 ≤ v2) ∨ (v0 ≤ u0 ∧ v2 ≤ u2) ∨
+    (u1 ≤ v1 ∧ u2 ≤ v2) ∨ (v1 ≤ u1 ∧ v2 ≤ u2) := by
+  omega
+
+/-- Exact cleared-denominator identity for k = 4 (all n):
+    24n + 36n(n-1) + 12n(n-1)(n-2) + n(n-1)(n-2)(n-3) = (n+3)(n+2)(n+1)n. -/
+theorem binom_k4_identity (n : Nat) :
+    24 * n + 36 * (n * (n - 1)) + 12 * (n * (n - 1) * (n - 2)) +
+      n * (n - 1) * (n - 2) * (n - 3) =
+    (n + 3) * (n + 2) * (n + 1) * n := by
+  cases n with
+  | zero => rfl
+  | succ m =>
+      cases m with
+      | zero => rfl
+      | succ k =>
+          cases k with
+          | zero => rfl
+          | succ t =>
+              change 24 * (t + 3) + 36 * ((t + 3) * (t + 2)) +
+                     12 * ((t + 3) * (t + 2) * (t + 1)) +
+                     (t + 3) * (t + 2) * (t + 1) * t =
+                     (t + 6) * (t + 5) * (t + 4) * (t + 3)
+              -- Factor out (t+3) from both sides
+              have hL : 24 * (t + 3) + 36 * ((t + 3) * (t + 2)) +
+                        12 * ((t + 3) * (t + 2) * (t + 1)) +
+                        (t + 3) * (t + 2) * (t + 1) * t =
+                        (t + 3) * (24 + 36 * (t + 2) + 12 * ((t + 2) * (t + 1)) +
+                                   (t + 2) * (t + 1) * t) := by
+                have c1 : 24 * (t + 3) = (t + 3) * 24 := Nat.mul_comm _ _
+                have c2 : 36 * ((t + 3) * (t + 2)) = (t + 3) * (36 * (t + 2)) := by
+                  rw [← Nat.mul_assoc, Nat.mul_comm 36 (t + 3), Nat.mul_assoc]
+                have c3 : 12 * ((t + 3) * (t + 2) * (t + 1)) =
+                          (t + 3) * (12 * ((t + 2) * (t + 1))) := by
+                  rw [Nat.mul_assoc (t + 3) (t + 2) (t + 1),
+                      ← Nat.mul_assoc 12 (t + 3) _, Nat.mul_comm 12 (t + 3), Nat.mul_assoc]
+                have c4 : (t + 3) * (t + 2) * (t + 1) * t =
+                          (t + 3) * ((t + 2) * (t + 1) * t) := by
+                  simp only [Nat.mul_assoc]
+                rw [c1, c2, c3, c4]
+                simp only [Nat.mul_add]
+              have hR : (t + 6) * (t + 5) * (t + 4) * (t + 3) =
+                        (t + 3) * ((t + 6) * (t + 5) * (t + 4)) := Nat.mul_comm _ _
+              rw [hL, hR]
+              congr 1
+              -- Now prove cubic equality in t:
+              -- 24 + 36*(t+2) + 12*(t+2)*(t+1) + (t+2)*(t+1)*t = (t+6)*(t+5)*(t+4)
+              have p1 : (t + 2) * (t + 1) = t * t + 3 * t + 2 := by
+                simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one]; omega
+              have p2 : (t + 6) * (t + 5) = t * t + 11 * t + 30 := by
+                simp only [Nat.add_mul, Nat.mul_add]; omega
+              rw [p1, p2]
+              have p3 : (t * t + 3 * t + 2) * t = t * (t * t) + 3 * (t * t) + 2 * t := by
+                simp only [Nat.add_mul, Nat.mul_assoc]
+              have p4 : (t * t + 11 * t + 30) * (t + 4) =
+                        t * (t * t) + 15 * (t * t) + 74 * t + 120 := by
+                simp only [Nat.add_mul, Nat.mul_add, Nat.mul_assoc]
+                have e1 : t * (t * 4) = 4 * (t * t) := by
+                  rw [← Nat.mul_assoc, Nat.mul_comm (t * t) 4]
+                rw [e1]
+                omega
+              rw [p3, p4]
+              omega
+
 end MonomialProductCMType

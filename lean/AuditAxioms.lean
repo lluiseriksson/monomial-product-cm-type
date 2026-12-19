@@ -30,3 +30,6 @@ import MonomialProductCMType
 #print axioms MonomialProductCMType.cert_B3_same_slope_unequal
 #print axioms MonomialProductCMType.cert_B4_on_segment_mixed
 #print axioms MonomialProductCMType.cert_B11_ci_eq_n4
+#print axioms MonomialProductCMType.mixed_gen_in_all_comp
+#print axioms MonomialProductCMType.proj_comparable_three
+#print axioms MonomialProductCMType.binom_k4_identity

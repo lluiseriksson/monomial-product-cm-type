@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
-\usepackage[margin=0.9in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,longtable}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -16,12 +16,14 @@
 \newcommand{\height}{\operatorname{ht}}
 \newcommand{\NP}{\operatorname{NP}}
 \newcommand{\Soc}{\operatorname{Soc}}
-\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Hom}{\operatorname{Hom}}
 \newcommand{\pd}{\operatorname{pd}}
 \newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
 \newcommand{\RR}{\mathbb{R}}
 
-\title{Sharp Lower Bounds and Equality Rigidity for the Cohen-Macaulay Type and Generator Counts of Products of Monomial Ideals}
+\title{Lower Bounds and Equality Rigidity for the Cohen-Macaulay Type and Generator Counts of Products of Monomial Ideals}
 \author{Lluis Eriksson}
 \date{December 19, 2026}
 
@@ -29,165 +31,170 @@
 \maketitle
 
 \begin{abstract}
-Let $K$ be any field, $S = K[x_1,\dots,x_n]$ ($n \ge 1$) the polynomial ring with graded maximal ideal $\mathfrak{m} = (x_1,\dots,x_n)$, and let $I, J \subset S$ be proper monomial ideals of height $n$. Motivated by a theorem of Huneke (Proc.\ Amer.\ Math.\ Soc.\ 135, 2007) showing that graded Gorenstein ideals of height at least $2$ cannot be factored as products of two proper ideals, Herzog, Mohammadi Saem, and Zamani (arXiv:1707.07302; Int.\ J.\ Algebra Comput.\ 29, 2019) proved that $\type(S/IJ) \ge 3$ for $n \ge 3$ and noted that an affirmative answer to a question of Huneke would imply $\type(S/IJ) \ge n$.
+Let $K$ be any field, $S = K[x_1,\dots,x_n]$ ($n \ge 1$) the polynomial ring with homogeneous maximal ideal $\mathfrak{m} = (x_1,\dots,x_n)$, and let $I, J \subset S$ be proper monomial ideals of height $n$. In Proc.\ Amer.\ Math.\ Soc.\ 135 (2007), Theorem~2, Huneke proved that in an unramified regular local ring, an ideal of height at least $2$ defining a Gorenstein quotient cannot be a product of two proper ideals, and asked whether Cohen-Macaulay quotients by products in regular local rings have type at least their codimension. Localizing at $\mathfrak{m}$, Herzog, Mohammadi Saem, and Zamani (Int.\ J.\ Algebra Comput.\ 29, 2019; arXiv:1707.07302v3, Section~5) proved that $\type(S/IJ) \ge 3$ for proper height-$n$ monomial ideals $I, J \subset S$ when $n \ge 3$ and noted that an affirmative answer to Huneke's question would yield $\type(S/IJ) \ge n$.
 
-We give a complete, unconditional, characteristic-free resolution of this monomial bound and establish sharp $k$-fold extensions across all dimensions and numbers of factors. Specifically, we prove analytically:
-(1)~$\type(S/IJ) \ge n$ for all $n \ge 1$ and all proper height-$n$ monomial ideals $I, J \subset S$, attained sharply by $I = J = \mathfrak{m}$, together with the exact structural constraints on every minimal irreducible decomposition at equality (Theorem~\ref{thm:huneke-monomial});
-(2)~for complete-intersection monomial ideals $I = (x_1^{a_1},\dots,x_n^{a_n})$ and $J = (x_1^{b_1},\dots,x_n^{b_n})$ ($a_i, b_i \ge 1$), equality $\type(S/IJ) = n$ holds if and only if $|\{i : a_i < b_i\}| \le 1$ and $|\{i : a_i > b_i\}| \le 1$ (Theorem~\ref{thm:ci-eq});
-(3)~in $K[x,y]$, for all $k \ge 1$ and all proper height-$2$ monomial ideals $I_1,\dots,I_k$, $\mu(I_1 \cdots I_k) \ge 1 + \sum_{r=1}^k t(I_r) \ge k + 1$ and $\type(K[x,y]/I_1 \cdots I_k) = \mu(I_1 \cdots I_k) - 1 \ge \sum_{r=1}^k t(I_r) \ge k$, where $t(I_r) \ge 1$ is the number of bounded edges of the lower boundary of the Newton polygon of $I_r$, together with three necessary equality conditions and an exact if-and-only-if characterization in the common-slope case for $k \ge 2$ (Theorem~\ref{thm:2d-newton});
-(4)~for all $k \ge d \ge 1$ and all proper height-$d$ monomial ideals $I_1,\dots,I_k \subset K[x_1,\dots,x_d]$, the minimal generating set $G(I_1 \cdots I_k)$ contains at least one generator of full support $[d]$, proved via coercive log-tropical optimization, strict hyperplane separation, and Hall's marriage theorem (Theorem~\ref{thm:full-supp});
-(5)~for all $n \ge 1$ and $k \ge 1$, $\mu(I_1 \cdots I_k) \ge n + (k-1)\binom{n}{2} + \sum_{d=3}^{\min(n,k)} \binom{n}{d}$, which matches the sharp binomial value $\binom{n+k-1}{k}$ whenever $n \le 2$ or $k \le 3$ and strictly improves the bound $n + \binom{n}{2}$ of Herzog, Mohammadi Saem, and Zamani for all $n \ge 2$ and $k \ge 3$ (Theorem~\ref{thm:mu-all}); and
-(6)~socle-corner lifting under coordinate projection yields $\type(S/I_1 \cdots I_k) \ge \max(n,k)$ for all $n, k \ge 2$, and localization extends Theorem~\ref{thm:huneke-monomial} to arbitrary height $h \ge 1$ whenever $I$ and $J$ share a minimal prime of height $h$ (Theorem~\ref{thm:lift-loc}).
+We resolve this maximal-height monomial specialization unconditionally in all characteristics, establish complete equality classifications in both $n$ variables (for two factors) and two variables (for $k$ factors), and prove $k$-fold generator and type bounds across all dimensions. Specifically, using standard results on monomial primary decompositions, Koszul homology, convex separation, and Hall's marriage theorem, we prove:
+(1)~for all $n \ge 1$ and all proper height-$n$ monomial ideals $I, J \subset S$, $\type(S/IJ) \ge n$ (attained sharply by $I = J = \mathfrak{m}$), and in every irredundant irreducible monomial decomposition $IJ = \bigcap_{t=1}^r Q_t$ with $Q_t = (x_1^{c_{t,1}},\dots,x_n^{c_{t,n}})$ there exist distinct indices $t_1,\dots,t_n \in [r]$ with $c_{t_i,i} = a_i + b_i$ and $1 \le c_{t_i,j} \le \min(a_j, b_j)$ for all $j \ne i$ (Theorem~\ref{thm:huneke-monomial});
+(2)~for all $n \ge 1$ and all proper height-$n$ monomial ideals $I, J \subset S$ with pure-power minima $a_i, b_i \in \ZZ_{\ge 1}$, equality $\type(S/IJ) = n$ holds if and only if both $I = (x_1^{a_1},\dots,x_n^{a_n})$ and $J = (x_1^{b_1},\dots,x_n^{b_n})$ are pure-power complete intersections with $|\{i \in [n] : a_i < b_i\}| \le 1$ and $|\{i \in [n] : a_i > b_i\}| \le 1$ (Theorem~\ref{thm:ci-eq});
+(3)~for all $k \ge 1$ and all proper height-$2$ monomial ideals $I_1,\dots,I_k \subset K[x,y]$ with pure-power minima $a_r, b_r \in \ZZ_{\ge 1}$, $\mu(I_1 \cdots I_k) \ge 1 + \sum_{r=1}^k t(I_r) \ge k + 1$ and $\type(K[x,y]/I_1 \cdots I_k) = \mu(I_1 \cdots I_k) - 1 \ge \sum_{r=1}^k t(I_r) \ge k$, where $t(I_r) \ge 1$ counts bounded edges on the lower boundary of the Newton polyhedron of $I_r$, and equality $\mu(I_1 \cdots I_k) = k + 1$ holds if and only if every $I_r = (x^{a_r}, y^{b_r})$ is a pure-power complete intersection and the pairs $(a_r, b_r)$ can be ordered with $a_1 \le \dots \le a_k$ and $b_1 \ge \dots \ge b_k$ (Theorem~\ref{thm:2d-newton});
+(4)~for all $k \ge d \ge 1$ and all proper height-$d$ monomial ideals $I_1,\dots,I_k \subset K[x_1,\dots,x_d]$, the minimal generating set $G(I_1 \cdots I_k)$ contains at least $1$ monomial of full support $[d]$ when $k = d$, and at least $d$ distinct monomials of full support $[d]$ when $k > d$ (Theorem~\ref{thm:full-supp});
+(5)~for all $n, k \ge 1$ and all proper height-$n$ monomial ideals $I_1,\dots,I_k \subset S$, $\mu(I_1 \cdots I_k) \ge n + (k-1)\binom{n}{2} + \sum_{d=3}^{\min(n,k-1)} d\binom{n}{d} + \mathbf{1}_{3 \le k \le n}\binom{n}{k}$, which equals the sharp binomial bound $\binom{n+k-1}{k}$ (attained by $\mathfrak{m}^k$) whenever $n \le 2$ (all $k \ge 1$) or $k \le 4$ (all $n \ge 1$) (Theorem~\ref{thm:mu-all}); and
+(6)~for all $n, k \ge 2$ and all proper height-$n$ monomial ideals $I_1,\dots,I_k \subset S$, socle-corner lifting under coordinate projection yields $\type(S/I_1 \cdots I_k) \ge \max(n,k)$, and in fact $\type(S/I_1 \cdots I_k) \ge \max(n,k) + 1$ whenever $n, k \ge 3$ (showing that $\max(n,k)$ is sharp precisely when $\min(n,k) \le 2$); moreover, if two proper monomial ideals $I, J \subset S$ share a minimal prime $\mathfrak{p}$ of height $h \ge 1$, then every irredundant irreducible monomial decomposition of $IJ$ has at least $h$ distinct $\mathfrak{p}$-primary components, and if in addition $S/IJ$ is Cohen-Macaulay of codimension $h$, then $\type(S/IJ) \ge h$ (Theorem~\ref{thm:lift-loc}).
 
-All proofs in Sections~\ref{sec:prelim} through~\ref{sec:lift} are purely analytical and self-contained. Appendix~\ref{app:verification} separates and documents the auxiliary computational layers: exact zero-float integer/rational checks (AST audit $(0,0,0)$), 50-digit \texttt{mpmath} checks of the log-tropical KKT balance on six test families, seven \texttt{pytest} checks under \texttt{-W error}, and a pure-\texttt{Init} Lean~4.36.0 formalization of 30 audited declarations (20 universal algebraic/combinatorial theorems and 10 kernel-checked finite certificates, each depending only on subsets of $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ and re-checked by \texttt{leanchecker} in fresh mode).
+Appendix~\ref{app:verification} separates these analytical proofs from auxiliary computational layers: an exact integer/rational verification script (with strict syntactic zero-float and zero-division audit $(0,0,0,0)$), 50-digit \texttt{mpmath} consistency checks of the log-tropical KKT balance on six test families, seven \texttt{pytest} checks under \texttt{-W error}, and a reported auxiliary pure-\texttt{Init} Lean~4.36.0 formalization of 33 combinatorial/algebraic declarations and kernel-checked finite certificates (publicly archived in the companion repository, with exact axiom dependencies within $\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$).
 \end{abstract}
 
 \section{Introduction and Main Results}\label{sec:intro}
 
-Let $K$ be an arbitrary field and $S = K[x_1,\dots,x_n]$ ($n \ge 1$) be the polynomial ring with homogeneous maximal ideal $\mathfrak{m} = (x_1,\dots,x_n)$. A classical theorem of Huneke~\cite{Huneke2007} states that in an unramified regular local ring, an ideal of height at least $2$ defining a Gorenstein quotient cannot be written as a product of two proper ideals. In particular, if $I, J \subset S$ are proper graded ideals of height $n \ge 2$, then the Cohen-Macaulay type $\type(S/IJ) = \dim_K \Ext_S^n(K, S/IJ)$ satisfies $\type(S/IJ) \ge 2$.
+Let $K$ be an arbitrary field and $S = K[x_1,\dots,x_n]$ ($n \ge 1$) be the polynomial ring with homogeneous maximal ideal $\mathfrak{m} = (x_1,\dots,x_n)$. Recall that for a Cohen-Macaulay standard graded quotient $A = S/L$ of codimension $c$ (so $\dim A = n - c$ and $\pd_S(A) = c$), its Cohen-Macaulay type is
+\[
+  \type(S/L) = \dim_K \Tor_c^S(K, S/L) = \dim_K \operatorname{Ext}_S^{n-c}(K, S/L),
+\]
+which in the Artinian case $c = n$ equals the socle dimension $\dim_K \Hom_S(K, S/L) = \dim_K \Soc(S/L)$ (see~\cite[Section~1.2]{BH1998}). Note that in the Artinian case, $\operatorname{Ext}_S^n(K, A)$ is isomorphic up to shift to $A/\mathfrak{m}A$ (of dimension $1$), not to $\Soc(A)$.
 
-In their study of the minimal number of generators $\mu(I^k)$ of powers of ideals, Herzog, Mohammadi Saem, and Zamani~\cite{HMSZ2019} (arXiv:1707.07302, Section~4) investigated the monomial case of a question of Huneke asking whether $\type(S/IJ) \ge n$ when $I, J \subset S$ are proper monomial ideals of height $n$. Using the generator bound $\mu(IJ) \ge n + \binom{n}{2}$ (\cite[Proposition~4.2]{HMSZ2019}), they proved that $\type(S/IJ) \ge 3$ whenever $n \ge 3$ (or $n = 2$ and $\max\{\mu(I),\mu(J)\} \ge 3$).
+Huneke~\cite[Theorem~2]{Huneke2007} proved that in an unramified regular local ring, an ideal of height at least $2$ defining a Gorenstein quotient cannot be expressed as a product of two proper ideals. Applying this theorem after localizing at the homogeneous maximal ideal $\mathfrak{m}$, any product $IJ$ of two proper graded ideals of height $n \ge 2$ in $S$ defines a non-Gorenstein Artinian quotient, hence satisfies $\type(S/IJ) \ge 2$. Huneke further asked whether Cohen-Macaulay quotients by products of proper ideals in regular local rings have type at least their codimension; for related work on powers of complete intersections and regular-sequence monomial ideals, see Asgharzadeh~\cite[Section~6]{Asgharzadeh2019}.
 
-In this paper, we resolve this monomial bound unconditionally for all $n \ge 1$ and all fields $K$, classify equality completely for complete-intersection monomial ideals, and develop sharp $k$-fold extensions for both minimal generator counts and Cohen-Macaulay types. All main results below are characteristic-free and proved completely analytically in Sections~\ref{sec:prelim} through~\ref{sec:lift}.
+Herzog, Mohammadi Saem, and Zamani~\cite[Section~5]{HMSZ2019} (arXiv:1707.07302v3) studied the maximal-height monomial specialization of this question. Using the projection-based generator bound $\mu(IJ) \ge n + \binom{n}{2}$ (\cite[Proposition~5.3]{HMSZ2019}), they proved $\type(S/IJ) \ge 3$ whenever $n \ge 3$, or when $n = 2$ and $\max\{\mu(I),\mu(J)\} \ge 3$ (\cite[Theorem~5.1]{HMSZ2019}).
+
+Here we resolve the maximal-height monomial bound unconditionally for all $n \ge 1$, classify equality completely for arbitrary monomial factors (both for two factors in $n$ variables and for $k$ factors in two variables), and establish $k$-fold generator and type bounds across all dimensions. Our proofs are characteristic-free and rely on standard facts from monomial primary decomposition, Koszul homology, convex analysis, and Hall's marriage theorem; the full-support selection argument in Theorem~\ref{thm:full-supp} also bears a conceptual resemblance to Gale's colorful KKM selection theorem, though our log-tropical optimization proof additionally yields multiplicity $d$ for $k > d$.
 
 \begin{theorem}[Resolution of the Monomial Huneke Bound]\label{thm:huneke-monomial}
-Let $K$ be any field, $n \ge 1$, and $I, J \subset S = K[x_1,\dots,x_n]$ be proper monomial ideals of height $n$. For each $i \in [n] := \{1,\dots,n\}$, let $a_i := \min\{a \ge 1 : x_i^a \in I\}$ and $b_i := \min\{b \ge 1 : x_i^b \in J\}$. Then:
+Let $K$ be any field, $n \ge 1$, and $I, J \subset S = K[x_1,\dots,x_n]$ be proper monomial ideals of height $n$. For each $i \in [n] := \{1,\dots,n\}$, let $a_i := \min\{a \in \ZZ_{\ge 1} : x_i^a \in I\}$ and $b_i := \min\{b \in \ZZ_{\ge 1} : x_i^b \in J\}$. Then:
 \begin{enumerate}
   \item[(a)] $\type(S/IJ) \ge n$, with equality attained sharply by $I = J = \mathfrak{m}$.
-  \item[(b)] In every minimal irreducible monomial decomposition $IJ = \bigcap_{t=1}^r Q_t$, where $Q_t = (x_1^{c_{t,1}},\dots,x_n^{c_{t,n}})$ and $r = \type(S/IJ)$, there exist $n$ pairwise distinct indices $t_1,\dots,t_n \in \{1,\dots,r\}$ such that $c_{t_i,i} = a_i + b_i$ and $1 \le c_{t_i,j} \le \min(a_j, b_j)$ for all $j \ne i$. In particular, when $\type(S/IJ) = n$, relabeling yields $Q_i = (x_i^{a_i+b_i}, \{x_j^{c_{i,j}}\}_{j \ne i})$ with $1 \le c_{i,j} \le \min(a_j, b_j)$ for all $i \ne j$.
+  \item[(b)] For any irredundant irreducible monomial decomposition $IJ = \bigcap_{t=1}^r Q_t$ with $Q_t = (x_1^{c_{t,1}},\dots,x_n^{c_{t,n}})$ (so $r = \type(S/IJ)$), there exist $n$ pairwise distinct indices $t_1,\dots,t_n \in [r]$ such that $c_{t_i,i} = a_i + b_i$ and $1 \le c_{t_i,j} \le \min(a_j, b_j)$ for all $j \ne i$. In particular, when $\type(S/IJ) = n$, relabeling yields $Q_i = (x_i^{a_i+b_i}, \{x_j^{c_{i,j}}\}_{j \ne i})$ with $1 \le c_{i,j} \le \min(a_j, b_j)$ for all $i \ne j$.
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Equality Rigidity for Complete-Intersection Monomial Ideals]\label{thm:ci-eq}
-Let $n \ge 1$, and let $I = (x_1^{a_1},\dots,x_n^{a_n})$ and $J = (x_1^{b_1},\dots,x_n^{b_n})$ in $S = K[x_1,\dots,x_n]$ with integers $a_i, b_i \ge 1$. Then $\type(S/IJ) = n$ if and only if
-\[
-  |\{i \in [n] : a_i < b_i\}| \le 1 \qquad \text{and} \qquad |\{i \in [n] : a_i > b_i\}| \le 1.
-\]
-Moreover, when equality holds, $IJ = \bigcap_{i=1}^n Q_i^{\min}$ where $Q_i^{\min} = (x_i^{a_i+b_i}, \{x_j^{\min(a_j,b_j)}\}_{j \ne i})$.
+\begin{theorem}[Complete Equality Classification for Two Monomial Factors]\label{thm:ci-eq}
+Let $K$ be any field, $n \ge 1$, and $I, J \subset S = K[x_1,\dots,x_n]$ be proper monomial ideals of height $n$, with pure-power minima $a_i, b_i \in \ZZ_{\ge 1}$ ($i \in [n]$). Then $\type(S/IJ) = n$ if and only if all three of the following hold:
+\begin{enumerate}
+  \item[(i)] $I = (x_1^{a_1},\dots,x_n^{a_n})$ and $J = (x_1^{b_1},\dots,x_n^{b_n})$ are pure-power complete intersections;
+  \item[(ii)] $|\{i \in [n] : a_i < b_i\}| \le 1$; and
+  \item[(iii)] $|\{i \in [n] : a_i > b_i\}| \le 1$.
+\end{enumerate}
+Moreover, when equality holds, the unique irredundant irreducible monomial decomposition of $IJ$ is $IJ = \bigcap_{i=1}^n Q_i^{\min}$, where $Q_i^{\min} = (x_i^{a_i+b_i}, \{x_j^{\min(a_j,b_j)}\}_{j \ne i})$.
 \end{theorem}
 
-For $k$-fold products in two variables, the Newton polygon yields a sharp bound that accounts for every boundary edge and recovers the equigenerated characterization of~\cite{HMSZ2019} as a special case. For any proper height-$2$ monomial ideal $I \subset K[x,y]$ with pure-power minima $a = \min\{u \ge 1 : x^u \in I\}$ and $b = \min\{v \ge 1 : y^v \in I\}$, let $\NP(I) := \operatorname{conv}(\log I) + \RR_{\ge 0}^2 \subset \RR_{\ge 0}^2$, and let $t(I) \ge 1$ denote the number of bounded edges of the compact lower boundary of $\NP(I)$ connecting $(0,b)$ to $(a,0)$.
+For $k$-fold products in two variables, the Newton polyhedron yields a sharp bound that accounts for every lower boundary edge. For any proper height-$2$ monomial ideal $I \subset K[x,y]$ with pure-power minima $a, b \in \ZZ_{\ge 1}$, let $\NP(I) := \operatorname{conv}(\log I) + \RR_{\ge 0}^2 \subset \RR_{\ge 0}^2$, and let $t(I) \ge 1$ denote the number of bounded edges of the compact lower boundary of $\NP(I)$ connecting $(0,b)$ to $(a,0)$. Note that while~\cite[Theorem~3.1 and Corollary~3.3]{HMSZ2019} classify equality in $\mu(I_1 \cdots I_k) \ge \sum_{r=1}^k \mu(I_r) - (k-1)$ for equigenerated ideals (a different equality problem, e.g., $I_1 = I_2 = \mathfrak{m}^2$ gives $\mu(I_1 I_2) = 5 = 3+3-1 > k+1 = 3$), Theorem~\ref{thm:2d-newton}(c) gives the complete equality classification for $\mu(I_1 \cdots I_k) = k + 1$ among all proper height-$2$ monomial ideals, recovering the extremal $k+1$ subcase of~\cite{HMSZ2019}.
 
-\begin{theorem}[Sharp $k$-Fold Bound in {$K[x,y]$}]\label{thm:2d-newton}
-Let $K$ be any field, $k \ge 1$, and $I_1,\dots,I_k \subset S = K[x,y]$ be proper monomial ideals of height $2$, with pure-power minima $a_r, b_r \ge 1$. Then:
+\begin{theorem}[Sharp $k$-Fold Bound and Equality Rigidity in \texorpdfstring{$K[x,y]$}{K[x,y]}]\label{thm:2d-newton}
+Let $K$ be any field, $k \ge 1$, and $I_1,\dots,I_k \subset S = K[x,y]$ be proper monomial ideals of height $2$, with pure-power minima $a_r, b_r \in \ZZ_{\ge 1}$ ($r \in [k]$). Then:
 \begin{enumerate}
   \item[(a)] $\mu(I_1 \cdots I_k) \ge 1 + \sum_{r=1}^k t(I_r) \ge k + 1$, and $\type(S/I_1 \cdots I_k) = \mu(I_1 \cdots I_k) - 1 \ge \sum_{r=1}^k t(I_r) \ge k$.
   \item[(b)] If $\mu(I_1 \cdots I_k) = k + 1$ (equivalently $\type(S/I_1 \cdots I_k) = k$), then:
   \begin{enumerate}
     \item[(i)] $t(I_r) = 1$ for every $r \in [k]$;
-    \item[(ii)] every mixed minimal generator $x^u y^v \in G(I_r)$ ($u, v > 0$) satisfies $u/a_r + v/b_r > 1$;
-    \item[(iii)] whenever $r \ne s$ satisfy $a_r/b_r = a_s/b_s$, one has $(a_r, b_r) = (a_s, b_s)$.
+    \item[(ii)] every mixed minimal generator $x^u y^v \in G(I_r)$ ($u, v \ge 1$) satisfies $u/a_r + v/b_r > 1$;
+    \item[(iii)] whenever $r \ne s$ satisfy the common intercept ratio $a_r/b_r = a_s/b_s$, one has $(a_r, b_r) = (a_s, b_s)$.
   \end{enumerate}
-  \item[(c)] Suppose $k \ge 2$ and all factors share a common slope, i.e.\ there exist coprime integers $p, q \ge 1$ such that $a_r/b_r = p/q$ for all $r \in [k]$. Then $\mu(I_1 \cdots I_k) = k + 1$ if and only if there exists $\lambda \ge 1$ such that $I_r = (x^{\lambda p}, y^{\lambda q})$ for every $r \in [k]$.
+  \item[(c)] Equality $\mu(I_1 \cdots I_k) = k + 1$ (equivalently $\type(S/I_1 \cdots I_k) = k$) holds if and only if every $I_r = (x^{a_r}, y^{b_r})$ is a pure-power complete intersection and there exists a permutation $\sigma$ of $[k]$ such that $a_{\sigma(1)} \le \dots \le a_{\sigma(k)}$ and $b_{\sigma(1)} \ge \dots \ge b_{\sigma(k)}$. In particular, if all factors share a common intercept ratio $a_r/b_r = p/q$ with coprime $p, q \in \ZZ_{\ge 1}$, equality holds if and only if there exists $\lambda \in \ZZ_{\ge 1}$ such that $I_r = (x^{\lambda p}, y^{\lambda q})$ for every $r \in [k]$.
 \end{enumerate}
 \end{theorem}
 
-To extend generator bounds to arbitrary dimension $n$ and arbitrary number of factors $k$, we prove a universal full-support existence theorem using a translation-invariant log-tropical optimization problem combined with Hall's marriage theorem.
+To extend generator bounds to arbitrary dimension $n$ and arbitrary number of factors $k$, we prove a full-support existence and multiplicity theorem via a translation-invariant log-tropical optimization problem combined with Hall's marriage theorem.
 
-\begin{theorem}[Existence of Full-Support Minimal Generators]\label{thm:full-supp}
-Let $K$ be any field, let $k \ge d \ge 1$, and let $I_1,\dots,I_k \subset S = K[x_1,\dots,x_d]$ be proper monomial ideals of height $d$. Then the unique minimal monomial generating set $G(I_1 \cdots I_k)$ contains at least one monomial $x^u$ with full support $\supp(x^u) = [d]$ (that is, $u_i \ge 1$ for every $i \in [d]$).
+\begin{theorem}[Full-Support Minimal Generators and Multiplicity]\label{thm:full-supp}
+Let $K$ be any field, let $k \ge d \ge 1$, and let $I_1,\dots,I_k \subset S = K[x_1,\dots,x_d]$ be proper monomial ideals of height $d$. Let $G_{[d]}(I_1 \cdots I_k) := \{x^u \in G(I_1 \cdots I_k) : \supp(x^u) = [d]\}$. Then:
+\begin{enumerate}
+  \item[(a)] $|G_{[d]}(I_1 \cdots I_k)| \ge 1$.
+  \item[(b)] If $k > d$, then $|G_{[d]}(I_1 \cdots I_k)| \ge d$.
+\end{enumerate}
 \end{theorem}
-
-Partitioning $G(I_1 \cdots I_k)$ by exact support and projecting onto coordinate subspaces immediately yields the following all-$(n,k)$ lower bound.
 
 \begin{theorem}[All-$(n,k)$ Minimal Generator Bound]\label{thm:mu-all}
 Let $K$ be any field, let $n, k \ge 1$, and let $I_1,\dots,I_k \subset S = K[x_1,\dots,x_n]$ be proper monomial ideals of height $n$. Then
 \[
-  \mu(I_1 \cdots I_k) \ge n + (k-1)\binom{n}{2} + \sum_{d=3}^{\min(n,k)} \binom{n}{d}.
+  \mu(I_1 \cdots I_k) \ge n + (k-1)\binom{n}{2} + \sum_{d=3}^{\min(n,k-1)} d\binom{n}{d} + \mathbf{1}_{3 \le k \le n}\binom{n}{k},
 \]
-(Here the sum is empty when $\min(n,k) < 3$.) In particular, the right-hand side equals the sharp binomial bound $\binom{n+k-1}{k}$ (attained by $I_1 = \dots = I_k = \mathfrak{m}$) whenever $n \le 2$ (for all $k \ge 1$) or $k \le 3$ (for all $n \ge 1$), and strictly exceeds the bound $n + \binom{n}{2}$ of~\cite[Proposition~4.2]{HMSZ2019} for all $n \ge 2$ and $k \ge 3$.
+where the sum is empty if $\min(n,k-1) < 3$, and $\mathbf{1}_{3 \le k \le n}$ equals $1$ if $3 \le k \le n$ and $0$ otherwise. In particular, the right-hand side equals the sharp binomial bound $\binom{n+k-1}{k}$ (attained by $I_1 = \dots = I_k = \mathfrak{m}$) whenever $n \le 2$ (for all $k \ge 1$) or $k \le 4$ (for all $n \ge 1$).
 \end{theorem}
 
-\begin{theorem}[Socle-Corner Lifting and Arbitrary-Height Extension]\label{thm:lift-loc}
+\begin{theorem}[Socle-Corner Lifting, Strict Improvement for $n,k \ge 3$, and Arbitrary Height]\label{thm:lift-loc}
 Let $K$ be any field and $S = K[x_1,\dots,x_n]$.
 \begin{enumerate}
-  \item[(a)] If $n \ge 2$ and $L \subset S$ is an $\mathfrak{m}$-primary monomial ideal, let $\bar{L} := (L + (x_n))/(x_n) \subset \bar{S} = K[x_1,\dots,x_{n-1}]$. Then $\bar{L}$ is $\bar{\mathfrak{m}}$-primary and $\type(S/L) \ge \type(\bar{S}/\bar{L})$. Consequently, for all $n, k \ge 2$ and all proper height-$n$ monomial ideals $I_1,\dots,I_k \subset S$,
+  \item[(a)] If $n \ge 2$ and $L \subset S$ is a proper $\mathfrak{m}$-primary monomial ideal, let $\bar{L} := (L + (x_n))/(x_n) \subset \bar{S} = K[x_1,\dots,x_{n-1}]$. Then $\bar{L}$ is proper and $\bar{\mathfrak{m}}$-primary, and $\type(S/L) \ge \type(\bar{S}/\bar{L})$. Consequently, for all $n, k \ge 2$ and all proper height-$n$ monomial ideals $I_1,\dots,I_k \subset S$,
   \[
-    \type(S/I_1 \cdots I_k) \ge \max(n, k).
+    \type(S/I_1 \cdots I_k) \ge
+    \begin{cases}
+      \max(n, k) & \text{if } \min(n, k) = 2,\\
+      \max(n, k) + 1 & \text{if } \min(n, k) \ge 3.
+    \end{cases}
   \]
-  \item[(b)] If $I, J \subset S$ are proper monomial ideals sharing a minimal prime $\mathfrak{p}$ of height $h \ge 1$, then every irredundant irreducible monomial decomposition of $IJ$ contains at least $h$ distinct $\mathfrak{p}$-primary components. In particular, if $S/IJ$ is Cohen-Macaulay of codimension $h$ and $I, J$ share a minimal prime of height $h$, then $\type(S/IJ) \ge h$.
+  In particular, $\max(n,k)$ is sharp precisely when $\min(n,k) \le 2$.
+  \item[(b)] If $I, J \subset S$ are proper monomial ideals sharing a minimal prime $\mathfrak{p}$ of height $h \ge 1$, then every irredundant irreducible monomial decomposition of $IJ$ contains at least $h$ distinct $\mathfrak{p}$-primary components. If, in addition, $S/IJ$ is Cohen-Macaulay of codimension $h$, then $\type(S/IJ) \ge h$.
 \end{enumerate}
 \end{theorem}
 
 \section{Preliminaries on Socle Corners and Irreducible Decompositions}\label{sec:prelim}
 
-For a monomial ideal $L \subset S = K[x_1,\dots,x_n]$, write $G(L)$ for its unique minimal set of monic monomial generators, and $\log L := \{u \in \NN^n : x^u \in L\}$, where $\NN = \{0,1,2,\dots\}$ and $x^u = x_1^{u_1} \cdots x_n^{u_n}$. We equip $\NN^n$ with the componentwise partial order $u \le v$ iff $u_i \le v_i$ for all $i \in [n]$, corresponding to divisibility $x^u \mid x^v$. We write $u < v$ when $u \le v$ and $u \ne v$ (proper divisibility). The support of $x^u$ (or $u$) is $\supp(u) := \{i \in [n] : u_i \ge 1\}$.
+For a monomial ideal $L \subset S = K[x_1,\dots,x_n]$, write $G(L)$ for its unique minimal set of monic monomial generators. For any set $E$ of monic monomials in $S$, write $\log E := \{u \in \NN^n : x^u \in E\}$, where $\NN = \{0,1,2,\dots\}$ and $x^u = x_1^{u_1} \cdots x_n^{u_n}$. In particular, $\log L$ and $\log G(L)$ denote the exponent sets of $L$ and $G(L)$, respectively. We equip $\NN^n$ with the componentwise partial order $u \le v$ iff $u_i \le v_i$ for all $i \in [n]$, corresponding to divisibility $x^u \mid x^v$, and write $u < v$ when $u \le v$ and $u \ne v$. The support of $u$ (or $x^u$) is $\supp(u) = \supp(x^u) := \{i \in [n] : u_i \ge 1\}$.
 
-Let $e_1,\dots,e_n \in \NN^n$ denote the standard basis vectors and $\mathbf{1} = (1,\dots,1)$. A monomial ideal $Q \subset S$ is irreducible and $\mathfrak{m}$-primary if and only if it has the form $Q_c := (x_1^{c_1},\dots,x_n^{c_n})$ for some $c \in \NN^n$ with $c_i \ge 1$ for all $i \in [n]$ (see~\cite[Theorem~1.3.1]{HH2011}). Note that $x^u \in Q_c$ if and only if there exists $i \in [n]$ with $c_i \le u_i$.
+Let $e_1,\dots,e_n \in \NN^n$ denote the standard basis vectors and $\mathbf{1} = (1,\dots,1)$. By~\cite[Theorem~1.3.1, Corollary~1.3.2, and Proposition~1.3.7]{HH2011}, every monomial ideal admits an irredundant intersection decomposition into irreducible monomial ideals, each generated by pure powers of a subset of variables, and an irreducible monomial ideal is $\mathfrak{m}$-primary if and only if it has the form $Q_c := (x_1^{c_1},\dots,x_n^{c_n})$ with $c \in \ZZ_{\ge 1}^n$. Note that $x^u \in Q_c$ iff there exists $i \in [n]$ with $c_i \le u_i$.
 
 \begin{lemma}[Combinatorial Characterization of Type]\label{lem:socle-irred}
 Let $L \subset S = K[x_1,\dots,x_n]$ be a proper monomial ideal of height $n$ (equivalently, $\mathfrak{m}$-primary). Let $\mathcal{O}(L) := \NN^n \setminus \log L$ and let $\mathcal{C}(L)$ be the set of maximal elements of $\mathcal{O}(L)$ under $\le$. Then:
 \begin{enumerate}
-  \item[(a)] $\mathcal{O}(L)$ is finite, and the residue classes $\{x^w + L : w \in \mathcal{C}(L)\}$ form a $K$-basis of the socle $\Soc(S/L) = (L : \mathfrak{m})/L \cong \Ext_S^n(K, S/L)$. Hence $\type(S/L) = |\mathcal{C}(L)|$.
-  \item[(b)] The unique irredundant irreducible monomial decomposition of $L$ is $L = \bigcap_{w \in \mathcal{C}(L)} Q_{w + \mathbf{1}}$. In particular, $\type(S/L)$ equals the minimal number $r$ of irreducible monomial ideals $Q_t = Q_{c_t}$ such that $L = \bigcap_{t=1}^r Q_t$.
-  \item[(c)] If $M_i := \min\{c \ge 1 : x_i^c \in L\}$, then every irreducible component $Q_c \supseteq L$ satisfies $c_i \le M_i$ for all $i \in [n]$, and at least one component in any decomposition $L = \bigcap_{t=1}^r Q_{c_t}$ satisfies $c_{t,i} = M_i$.
-  \item[(d)] When $n = 2$, write $G(L) = \{x^{p_s} y^{q_s}\}_{s=0}^m$ ordered with $p_0 > p_1 > \dots > p_m = 0$ and $0 = q_0 < q_1 < \dots < q_m$. Then $\mathcal{C}(L) = \{(p_s - 1, q_{s+1} - 1) : 0 \le s \le m - 1\}$, so $\type(S/L) = m = \mu(L) - 1$.
+  \item[(a)] $\mathcal{O}(L)$ is finite, and the residue classes $\{x^w + L : w \in \mathcal{C}(L)\}$ form a $K$-basis of the socle $\Soc(S/L) = (L : \mathfrak{m})/L \cong \Hom_S(K, S/L) \cong \Tor_n^S(K, S/L)$. Hence $\type(S/L) = |\mathcal{C}(L)|$.
+  \item[(b)] The unique irredundant irreducible monomial decomposition of $L$ is $L = \bigcap_{w \in \mathcal{C}(L)} Q_{w + \mathbf{1}}$. In particular, $\type(S/L)$ equals the minimal number $r$ of irreducible monomial ideals $Q_{c_t}$ ($t \in [r]$) such that $L = \bigcap_{t=1}^r Q_{c_t}$.
+  \item[(c)] Writing $M_i := \min\{c \in \ZZ_{\ge 1} : x_i^c \in L\}$, every irreducible monomial ideal $Q_c \supseteq L$ satisfies $c_i \le M_i$ for all $i \in [n]$. Moreover, for any decomposition $L = \bigcap_{t=1}^r Q_{c_t}$ and every $i \in [n]$, there exists an index $t_i \in [r]$ such that $c_{t_i,i} = M_i$.
+  \item[(d)] When $n = 2$, write $G(L) = \{x^{p_s} y^{q_s}\}_{s=0}^m$ ordered with $p_0 > p_1 > \dots > p_m = 0$ and $0 = q_0 < q_1 < \dots < q_m$ (here $m \ge 1$). Then $\mathcal{C}(L) = \{(p_s - 1, q_{s+1} - 1) : 0 \le s \le m - 1\}$, so $\type(S/L) = m = \mu(L) - 1$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Since $\height(L) = n$, each variable has a pure power $x_i^{M_i} \in L$ with $M_i \ge 1$ (as $L$ is proper). Every $u \in \mathcal{O}(L)$ satisfies $0 \le u_i < M_i$, so $\mathcal{O}(L)$ is finite.
+Since $\height(L) = n$ and $L$ is proper, each variable has a pure power $x_i^{M_i} \in L$ with $M_i \ge 1$. Every $u \in \mathcal{O}(L)$ satisfies $0 \le u_i < M_i$, so $\mathcal{O}(L)$ is finite.
 
-(a) Because $L$ and $\mathfrak{m}$ are monomial ideals, $(L : \mathfrak{m})/L$ has a $K$-basis consisting of the monomials $x^w$ such that $x^w \notin L$ and $x_i x^w \in L$ for all $i \in [n]$. Since $\log L$ is closed upward under $\le$, this condition holds if and only if $w \in \mathcal{O}(L)$ and no $v \in \mathcal{O}(L)$ satisfies $w < v$, i.e., $w \in \mathcal{C}(L)$. Since $\dim(S/L) = 0$, $S/L$ is Cohen-Macaulay of codimension $n$ and $\type(S/L) = \dim_K \Ext_S^n(K, S/L) = \dim_K \Soc(S/L) = |\mathcal{C}(L)|$.
+(a) Since $S/L$ is Artinian of codimension $n$, we have $\type(S/L) = \dim_K \Tor_n^S(K, S/L)$. Computing $\Tor_\bullet^S(K, S/L)$ via the Koszul complex $K_\bullet(x_1,\dots,x_n; S/L)$ (\cite[Section~1.6]{BH1998}; \cite[Tag~062D]{Stacks}), the top differential identifies with $S/L \to (S/L)^n$, $f \mapsto ((-1)^{i-1} x_i f)_{i=1}^n$, whose kernel is $(L:\mathfrak{m})/L = \Soc(S/L) \cong \Hom_S(K, S/L)$. Thus $\type(S/L) = \dim_K \Soc(S/L)$. Because $L$ and $\mathfrak{m}$ are monomial ideals, $(L : \mathfrak{m})/L$ has a $K$-basis consisting of the classes $x^w + L$ such that $x^w \notin L$ and $x_i x^w \in L$ for all $i \in [n]$. Because $\log L$ is upward closed under $\le$, this holds iff $w \in \mathcal{O}(L)$ and no $v \in \mathcal{O}(L)$ satisfies $w < v$, i.e., $w \in \mathcal{C}(L)$. Hence $\type(S/L) = |\mathcal{C}(L)|$.
 
-(b) For any $u \in \NN^n$, $u \in \mathcal{O}(L)$ if and only if there exists $w \in \mathcal{C}(L)$ with $u \le w$ (because $\mathcal{O}(L)$ is finite). Taking complements, $x^u \in L$ if and only if for every $w \in \mathcal{C}(L)$ there exists $i \in [n]$ with $u_i \ge w_i + 1$, i.e., $x^u \in \bigcap_{w \in \mathcal{C}(L)} Q_{w + \mathbf{1}}$. This decomposition is irredundant because for each $w \in \mathcal{C}(L)$, $x^w \notin Q_{w+\mathbf{1}}$ while for any distinct $w' \in \mathcal{C}(L)$, maximality yields $w \not\le w'$, so some $i$ satisfies $w_i \ge w'_i + 1$ and hence $x^w \in Q_{w'+\mathbf{1}}$. Moreover, if $L = \bigcap_{t=1}^r Q_{c_t}$ is any irreducible decomposition, then for every $w \in \mathcal{C}(L)$ we have $x^w \notin L$, so there exists $t(w) \in [r]$ with $x^w \notin Q_{c_{t(w)}}$, meaning $w \le c_{t(w)} - \mathbf{1}$. Since $x^{c_{t(w)} - \mathbf{1}} \notin Q_{c_{t(w)}}$ implies $c_{t(w)} - \mathbf{1} \in \mathcal{O}(L)$, maximality of $w$ forces $w = c_{t(w)} - \mathbf{1}$. Thus the map $w \mapsto t(w)$ is injective, giving $r \ge |\mathcal{C}(L)|$.
+(b) Because $\mathcal{O}(L)$ is finite, $u \in \mathcal{O}(L)$ iff there exists $w \in \mathcal{C}(L)$ with $u \le w$. Taking complements, $x^u \in L$ iff for every $w \in \mathcal{C}(L)$ there exists $i \in [n]$ with $u_i \ge w_i + 1$, i.e., $x^u \in \bigcap_{w \in \mathcal{C}(L)} Q_{w + \mathbf{1}}$. This decomposition is irredundant: for each $w \in \mathcal{C}(L)$, $x^w \notin Q_{w+\mathbf{1}}$, whereas for any distinct $w' \in \mathcal{C}(L)$, maximality gives $w \not\le w'$, so some $i$ satisfies $w_i \ge w'_i + 1$ and thus $x^w \in Q_{w'+\mathbf{1}}$. Now let $L = \bigcap_{t=1}^r Q_{c_t}$ be any irreducible monomial decomposition. For each $w \in \mathcal{C}(L)$, since $x^w \notin L$, there exists $t(w) \in [r]$ with $x^w \notin Q_{c_{t(w)}}$, so $w \le c_{t(w)} - \mathbf{1}$. Since $x^{c_{t(w)} - \mathbf{1}} \notin Q_{c_{t(w)}}$ implies $c_{t(w)} - \mathbf{1} \in \mathcal{O}(L)$, maximality of $w$ forces $w = c_{t(w)} - \mathbf{1}$. Thus the canonical components $\{Q_{w+\mathbf{1}} : w \in \mathcal{C}(L)\}$ all appear among $\{Q_{c_t} : t \in [r]\}$, so $r \ge |\mathcal{C}(L)|$, and if the decomposition is irredundant then any additional component would be redundant, establishing uniqueness.
 
-(c) Since $x_i^{M_i} \in L \subseteq Q_c = (x_1^{c_1},\dots,x_n^{c_n})$, some generator $x_k^{c_k}$ divides $x_i^{M_i}$, forcing $k = i$ and $c_i \le M_i$. On the other hand, $x_i^{M_i - 1} \notin L = \bigcap_{t=1}^r Q_{c_t}$, so some $t$ satisfies $x_i^{M_i - 1} \notin Q_{c_t}$, meaning $c_{t,i} \ge M_i$, and hence $c_{t,i} = M_i$.
+(c) Since $x_i^{M_i} \in L \subseteq Q_c = (x_1^{c_1},\dots,x_n^{c_n})$, some generator $x_k^{c_k}$ divides $x_i^{M_i}$, forcing $k = i$ and $c_i \le M_i$. On the other hand, $x_i^{M_i - 1} \notin L = \bigcap_{t=1}^r Q_{c_t}$, so for each $i \in [n]$ there exists $t_i \in [r]$ with $x_i^{M_i - 1} \notin Q_{c_{t_i}}$, meaning $c_{t_i,i} \ge M_i$, and hence $c_{t_i,i} = M_i$.
 
-(d) For $n = 2$, any $u = (u_1, u_2) \in \mathcal{O}(L)$ satisfies $0 \le u_1 < p_0$. Let $s \in \{0,\dots,m-1\}$ be the largest index with $u_1 < p_s$ (so $p_{s+1} \le u_1 \le p_s - 1$). Since $x^{p_{s+1}} y^{q_{s+1}} \in L$ does not divide $x^u$, we must have $u_2 \le q_{s+1} - 1$. Thus $u \le (p_s - 1, q_{s+1} - 1)$. Conversely, each $w_s = (p_s - 1, q_{s+1} - 1)$ lies in $\mathcal{O}(L)$ (for $j \le s$, $p_j \ge p_s > w_{s,1}$; for $j \ge s+1$, $q_j \ge q_{s+1} > w_{s,2}$), and the points $w_0,\dots,w_{m-1}$ are pairwise incomparable because $w_{s,1} = p_s - 1$ strictly decreases while $w_{s,2} = q_{s+1} - 1$ strictly increases. Hence $\mathcal{C}(L) = \{w_0,\dots,w_{m-1}\}$ and $\type(S/L) = m = \mu(L) - 1$.
+(d) For $n = 2$, any $u = (u_1, u_2) \in \mathcal{O}(L)$ satisfies $0 \le u_1 < p_0$. Let $s \in \{0,\dots,m-1\}$ be the largest index with $u_1 < p_s$ (so $p_{s+1} \le u_1 \le p_s - 1$). Since $x^{p_{s+1}} y^{q_{s+1}} \in L$ does not divide $x^u$, we must have $u_2 \le q_{s+1} - 1$, giving $u \le (p_s - 1, q_{s+1} - 1)$. Conversely, each $w_s = (p_s - 1, q_{s+1} - 1)$ lies in $\mathcal{O}(L)$ (for $j \le s$, $p_j \ge p_s > w_{s,1}$; for $j \ge s+1$, $q_j \ge q_{s+1} > w_{s,2}$), and the points $w_0,\dots,w_{m-1}$ are pairwise incomparable because $w_{s,1} = p_s - 1$ strictly decreases while $w_{s,2} = q_{s+1} - 1$ strictly increases. Hence $\mathcal{C}(L) = \{w_0,\dots,w_{m-1}\}$ and $\type(S/L) = m = \mu(L) - 1$.
 \end{proof}
 
 \section{Proofs of Theorems~\ref{thm:huneke-monomial} and~\ref{thm:ci-eq}}\label{sec:huneke}
 
 \begin{proof}[Proof of Theorem~\ref{thm:huneke-monomial}]
-Let $a_i := \min\{a \ge 1 : x_i^a \in I\}$ and $b_i := \min\{b \ge 1 : x_i^b \in J\}$. Since $I$ and $J$ are proper monomial ideals of height $n$, all $a_i, b_i$ are well-defined positive integers. Clearly $x_i^{a_i + b_i} = x_i^{a_i} x_i^{b_i} \in IJ$. Conversely, if $x_i^c \in IJ$, then $x_i^c$ is divisible by a product $uv$ with $u \in I$ and $v \in J$; both $u$ and $v$ must be pure powers of $x_i$, say $u = x_i^p$ and $v = x_i^q$, giving $p \ge a_i$, $q \ge b_i$, and $c \ge p + q \ge a_i + b_i$. Hence the pure-power minimum of $IJ$ on coordinate $i$ is exactly $M_i = a_i + b_i$.
+Since $I$ and $J$ are proper monomial ideals of height $n$, all $a_i, b_i \in \ZZ_{\ge 1}$ are well-defined. Clearly $x_i^{a_i + b_i} = x_i^{a_i} x_i^{b_i} \in IJ$. Conversely, if $x_i^c \in IJ$, then $x_i^c$ is divisible by a product $uv$ with $u \in G(I)$ and $v \in G(J)$; both $u$ and $v$ must be pure powers of $x_i$, say $u = x_i^p$ and $v = x_i^q$, giving $p \ge a_i$, $q \ge b_i$, and $c \ge p + q \ge a_i + b_i$. Thus the pure-power minimum of $IJ$ on coordinate $i$ is $M_i = a_i + b_i$.
 
-Let $IJ = \bigcap_{t=1}^r Q_{c_t}$ be any irredundant irreducible monomial decomposition of $IJ$, where $Q_{c_t} = (x_1^{c_{t,1}},\dots,x_n^{c_{t,n}})$, so $r = \type(S/IJ)$ by Lemma~\ref{lem:socle-irred}(b). Every $c_{t,k}$ satisfies $c_{t,k} \ge 1$ (since $Q_{c_t} \subsetneq S$). By Lemma~\ref{lem:socle-irred}(c), for each $i \in [n]$ there exists an index $t_i \in \{1,\dots,r\}$ such that $c_{t_i,i} = a_i + b_i$.
+Let $IJ = \bigcap_{t=1}^r Q_{c_t}$ be any irredundant irreducible monomial decomposition of $IJ$, where $Q_{c_t} = (x_1^{c_{t,1}},\dots,x_n^{c_{t,n}})$ with $c_{t,k} \ge 1$ for all $t, k$, and $r = \type(S/IJ)$ by Lemma~\ref{lem:socle-irred}(b). By Lemma~\ref{lem:socle-irred}(c), for each $i \in [n]$ there exists $t_i \in [r]$ with $c_{t_i,i} = a_i + b_i$.
 
-Fix any two distinct indices $i, j \in [n]$. Both monomials $x_i^{a_i} x_j^{b_j}$ and $x_i^{b_i} x_j^{a_j}$ belong to $IJ \subseteq Q_{c_{t_i}}$. Since $x_i^{a_i} x_j^{b_j} \in Q_{c_{t_i}}$, some generator $x_k^{c_{t_i,k}}$ divides $x_i^{a_i} x_j^{b_j}$. We cannot have $k \notin \{i,j\}$ because $c_{t_i,k} \ge 1$ while the exponent of $x_k$ in $x_i^{a_i} x_j^{b_j}$ is $0$. We cannot have $k = i$ because $c_{t_i,i} = a_i + b_i > a_i$ (as $b_i \ge 1$). Therefore $k = j$, giving $c_{t_i,j} \le b_j$. By the exact same argument applied to $x_i^{b_i} x_j^{a_j} \in Q_{c_{t_i}}$ (using $a_i \ge 1$), we obtain $c_{t_i,j} \le a_j$. Combining both inequalities gives
+If $n = 1$, then $t_1 \in [r]$ gives $r \ge 1 = n$ and part~(b) holds vacuously on off-diagonal entries. For $n \ge 2$, fix any distinct $i, j \in [n]$. Both $x_i^{a_i} x_j^{b_j}$ and $x_i^{b_i} x_j^{a_j}$ belong to $IJ \subseteq Q_{c_{t_i}}$. Since $x_i^{a_i} x_j^{b_j} \in Q_{c_{t_i}}$, some generator $x_k^{c_{t_i,k}}$ divides $x_i^{a_i} x_j^{b_j}$. We cannot have $k \notin \{i,j\}$ (since $c_{t_i,k} \ge 1$ while the exponent of $x_k$ is $0$), nor $k = i$ (since $c_{t_i,i} = a_i + b_i > a_i$ as $b_i \ge 1$). Therefore $k = j$, giving $c_{t_i,j} \le b_j$. Applying the same argument to $x_i^{b_i} x_j^{a_j} \in Q_{c_{t_i}}$ (using $a_i \ge 1$) gives $c_{t_i,j} \le a_j$. Hence
 \[
   1 \le c_{t_i,j} \le \min(a_j, b_j) < a_j + b_j = c_{t_j,j},
 \]
-where the strict inequality uses $a_j, b_j \ge 1$. In particular, $t_i \ne t_j$ for all $i \ne j$. Hence $t_1,\dots,t_n$ are $n$ pairwise distinct elements of $\{1,\dots,r\}$, which implies $\type(S/IJ) = r \ge n$ and establishes part~(b).
+so $t_i \ne t_j$ for all $i \ne j$. Thus $t_1,\dots,t_n \in [r]$ are pairwise distinct, proving $\type(S/IJ) = r \ge n$ and part~(b).
 
-Finally, for $I = J = \mathfrak{m}$, we have $a_i = b_i = 1$ for all $i \in [n]$, and $\Soc(S/\mathfrak{m}^2) = \mathfrak{m}/\mathfrak{m}^2$ has $K$-basis $\{x_1 + \mathfrak{m}^2,\dots,x_n + \mathfrak{m}^2\}$, so $\type(S/\mathfrak{m}^2) = n$.
+For $I = J = \mathfrak{m}$, we have $a_i = b_i = 1$ for all $i \in [n]$, and $\Soc(S/\mathfrak{m}^2) = \mathfrak{m}/\mathfrak{m}^2$ has dimension $n$, so $\type(S/\mathfrak{m}^2) = n$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ci-eq}]
-Let $I = (x_1^{a_1},\dots,x_n^{a_n})$ and $J = (x_1^{b_1},\dots,x_n^{b_n})$ with $a_i, b_i \ge 1$. Then $IJ$ is generated by the pure powers $\{x_k^{a_k+b_k} : k \in [n]\}$ together with the mixed products $\{x_r^{a_r} x_s^{b_s} : r, s \in [n],\; r \ne s\}$.
+If $n = 1$, then $I = (x_1^{a_1})$ and $J = (x_1^{b_1})$ are automatically complete intersections, $|\{i \in [1] : a_i < b_i\}| \le 1$, $|\{i \in [1] : a_i > b_i\}| \le 1$, and $IJ = (x_1^{a_1+b_1}) = Q_1^{\min}$ has $\type(S/IJ) = 1 = n$. Assume now $n \ge 2$.
 
-If $n = 1$, then $IJ = (x_1^{a_1+b_1})$ has $\type(S/IJ) = 1 = n$, while both sets $\{i \in [1] : a_i < b_i\}$ and $\{i \in [1] : a_i > b_i\}$ trivially have cardinality at most $1$. Assume now $n \ge 2$.
+\emph{Necessity.} Suppose $\type(S/IJ) = n$. By Theorem~\ref{thm:huneke-monomial}(b), after relabeling we have $IJ = \bigcap_{i=1}^n Q_{c_i}$ with $c_{i,i} = a_i + b_i$ and $1 \le c_{i,j} \le \min(a_j, b_j)$ for all $i \ne j$.
 
-\emph{Necessity.} Suppose $\type(S/IJ) = n$. By Theorem~\ref{thm:huneke-monomial}(b), after relabeling we have $IJ = \bigcap_{i=1}^n Q_{c_i}$ with $c_{i,i} = a_i + b_i$ and $1 \le c_{i,j} \le \min(a_j, b_j)$ for all $i \ne j$. Assume for contradiction that there exist distinct indices $p, q \in [n]$ with $a_p < b_p$ and $a_q < b_q$. Consider the monomial $u := x_p^{a_p} x_q^{a_q}$.
+To prove~(i), suppose for contradiction that $I$ contains a mixed minimal generator $x^u \in G(I)$. Since $x_i^{a_i} \in I$ for every $i \in [n]$, minimality of $x^u$ implies $u_i < a_i$ for every $i \in [n]$. For each $i \in [n]$, we have $x^u x_i^{b_i} \in IJ \subseteq Q_{c_i}$. Its $i$-th exponent is $u_i + b_i < a_i + b_i = c_{i,i}$, so membership in $Q_{c_i}$ must be witnessed by some coordinate $j \ne i$ with $c_{i,j} \le u_j$; hence $x^u \in Q_{c_i}$. Because this holds for every $i \in [n]$, we get $x^u \in \bigcap_{i=1}^n Q_{c_i} = IJ \subseteq \mathfrak{m} I$ (as $J \subseteq \mathfrak{m}$). Thus $x^u$ is divisible by $x_j x^v$ for some $j \in [n]$ and $x^v \in I$, contradicting $x^u \in G(I)$. Hence $I = (x_1^{a_1},\dots,x_n^{a_n})$. By symmetry, $J = (x_1^{b_1},\dots,x_n^{b_n})$.
+
+Now $IJ$ is generated by $\{x_k^{a_k+b_k} : k \in [n]\}$ together with $\{x_r^{a_r} x_s^{b_s} : r, s \in [n],\; r \ne s\}$. To prove~(ii), assume for contradiction that there exist distinct $p, q \in [n]$ with $a_p < b_p$ and $a_q < b_q$, and put $u := x_p^{a_p} x_q^{a_q}$. For every $i \ne p$, $c_{i,p} \le \min(a_p, b_p) = a_p$ gives $x_p^{c_{i,p}} \mid u$, so $u \in Q_{c_i}$; for $i = p$, $c_{p,q} \le \min(a_q, b_q) = a_q$ gives $x_q^{c_{p,q}} \mid u$, so $u \in Q_{c_p}$. Hence $u \in \bigcap_{i=1}^n Q_{c_i} = IJ$. Yet no generator of $IJ$ divides $u$: for every $k \in [n]$, $x_k^{a_k+b_k} \nmid u$ (since $a_k + b_k > a_k$ for $k \in \{p,q\}$ and $a_k + b_k > 0$ for $k \notin \{p,q\}$); and for every distinct $r, s \in [n]$, $x_r^{a_r} x_s^{b_s} \nmid u$ (since $b_s \ge 1$ forces $s \in \{p,q\}$, yet the exponent of $x_p$ in $u$ is $a_p < b_p$ and that of $x_q$ is $a_q < b_q$). Contradiction. By symmetry, (iii) holds as well.
+
+\emph{Sufficiency.} Assume (i), (ii), and (iii), and put $Q_i^{\min} := (x_i^{a_i+b_i}, \{x_j^{\min(a_j,b_j)}\}_{j \ne i})$.
+
+For $IJ \subseteq \bigcap_{i=1}^n Q_i^{\min}$: each $x_k^{a_k+b_k}$ lies in $Q_k^{\min}$, and for $i \ne k$ satisfies $\min(a_k, b_k) \le a_k \le a_k + b_k$, so $x_k^{a_k+b_k} \in Q_i^{\min}$. Each mixed generator $x_p^{a_p} x_q^{b_q}$ ($p \ne q$) is divisible by $x_p^{\min(a_p,b_p)} \in Q_i^{\min}$ for all $i \ne p$, and by $x_q^{\min(a_q,b_q)} \in Q_p^{\min}$.
+
+Conversely, let $x^v \in \bigcap_{i=1}^n Q_i^{\min}$. If $v_k \ge a_k + b_k$ for some $k \in [n]$, then $x_k^{a_k+b_k} \mid x^v$, hence $x^v \in IJ$. Otherwise $v_k < a_k + b_k$ for all $k \in [n]$. From $x^v \in Q_1^{\min}$ and $v_1 < a_1 + b_1$, there exists $p \in [n]$ with $v_p \ge \min(a_p, b_p)$. From $x^v \in Q_p^{\min}$ and $v_p < a_p + b_p$, there exists $q \in [n] \setminus \{p\}$ with $v_q \ge \min(a_q, b_q)$. Checking the sign pairs of $(a_p - b_p, a_q - b_q)$:
 \begin{itemize}
-  \item For every $i \ne p$, we have $c_{i,p} \le \min(a_p, b_p) = a_p$, so $x_p^{c_{i,p}} \mid u$ and thus $u \in Q_{c_i}$.
-  \item For $i = p$, we have $p \ne q$ and $c_{p,q} \le \min(a_q, b_q) = a_q$, so $x_q^{c_{p,q}} \mid u$ and thus $u \in Q_{c_p}$.
+  \item If $a_p \le b_p$ and $b_q \le a_q$, then $v_p \ge a_p$ and $v_q \ge b_q$, so $x_p^{a_p} x_q^{b_q} \mid x^v$ and hence $x^v \in IJ$.
+  \item If $b_p \le a_p$ and $a_q \le b_q$, then $v_q \ge a_q$ and $v_p \ge b_p$, so $x_q^{a_q} x_p^{b_p} \mid x^v$ and hence $x^v \in IJ$.
+  \item The remaining cases are $(a_p < b_p \text{ and } a_q < b_q)$ and $(b_p < a_p \text{ and } b_q < a_q)$, which contradict~(ii) and~(iii), respectively.
 \end{itemize}
-Hence $u \in \bigcap_{i=1}^n Q_{c_i} = IJ$. However, no generator of $IJ$ divides $u$:
-\begin{itemize}
-  \item For any $k \in [n]$, $x_k^{a_k+b_k} \nmid u$ because if $k \in \{p,q\}$ then $a_k + b_k > a_k$ (since $b_k \ge 1$), while if $k \notin \{p,q\}$ then $a_k + b_k > 0$.
-  \item For any distinct $r, s \in [n]$, $x_r^{a_r} x_s^{b_s} \nmid u$ because $b_s \ge 1$ forces $s \in \{p,q\}$, yet the exponent of $x_p$ in $u$ is $a_p < b_p$ and the exponent of $x_q$ in $u$ is $a_q < b_q$.
-\end{itemize}
-This contradiction proves $|\{i \in [n] : a_i < b_i\}| \le 1$. Exchanging $I$ and $J$ proves $|\{i \in [n] : a_i > b_i\}| \le 1$.
-
-\emph{Sufficiency.} Suppose $|\{i \in [n] : a_i < b_i\}| \le 1$ and $|\{i \in [n] : a_i > b_i\}| \le 1$. Define $Q_i^{\min} := (x_i^{a_i+b_i}, \{x_j^{\min(a_j,b_j)}\}_{j \ne i})$ for each $i \in [n]$.
-
-First, $IJ \subseteq \bigcap_{i=1}^n Q_i^{\min}$: each $x_k^{a_k+b_k}$ belongs to $Q_k^{\min}$ directly, and for $i \ne k$ satisfies $\min(a_k, b_k) \le a_k \le a_k + b_k$, so $x_k^{a_k+b_k} \in Q_i^{\min}$. Each mixed generator $x_p^{a_p} x_q^{b_q}$ ($p \ne q$) is divisible by $x_p^{\min(a_p,b_p)} \in Q_i^{\min}$ for all $i \ne p$, and by $x_q^{\min(a_q,b_q)} \in Q_p^{\min}$.
-
-Conversely, let $x^v \in \bigcap_{i=1}^n Q_i^{\min}$ be any monomial. If $v_k \ge a_k + b_k$ for some $k \in [n]$, then $x_k^{a_k+b_k} \mid x^v$ and so $x^v \in IJ$. Otherwise $v_k < a_k + b_k$ for all $k \in [n]$. Since $x^v \in Q_1^{\min}$ and $v_1 < a_1 + b_1$, there exists $p \in [n]$ with $v_p \ge \min(a_p, b_p)$. Since $x^v \in Q_p^{\min}$ and $v_p < a_p + b_p$, there exists $q \in [n] \setminus \{p\}$ with $v_q \ge \min(a_q, b_q)$. We examine the signs of $a_p - b_p$ and $a_q - b_q$:
-\begin{itemize}
-  \item If $a_p \le b_p$ and $b_q \le a_q$, then $v_p \ge a_p$ and $v_q \ge b_q$, so $x_p^{a_p} x_q^{b_q} \mid x^v \in IJ$.
-  \item If $a_p = b_p$ and $a_q < b_q$, then $v_q \ge a_q$ and $v_p \ge b_p$, so $x_q^{a_q} x_p^{b_p} \mid x^v \in IJ$.
-  \item If $a_p < b_p$ and $a_q < b_q$, this contradicts $|\{i : a_i < b_i\}| \le 1$.
-  \item If $b_p < a_p$ and $a_q \le b_q$, then $v_q \ge a_q$ and $v_p \ge b_p$, so $x_q^{a_q} x_p^{b_p} \mid x^v \in IJ$.
-  \item If $b_p < a_p$ and $b_q < a_q$, this contradicts $|\{i : a_i > b_i\}| \le 1$.
-\end{itemize}
-Thus $x^v \in IJ$ in every case, proving $IJ = \bigcap_{i=1}^n Q_i^{\min}$. Hence $\type(S/IJ) \le n$ by Lemma~\ref{lem:socle-irred}(b), and Theorem~\ref{thm:huneke-monomial}(a) yields $\type(S/IJ) = n$.
+Thus $IJ = \bigcap_{i=1}^n Q_i^{\min}$, giving $\type(S/IJ) \le n$ by Lemma~\ref{lem:socle-irred}(b), and hence $\type(S/IJ) = n$ by Theorem~\ref{thm:huneke-monomial}(a). Uniqueness of the decomposition follows from Lemma~\ref{lem:socle-irred}(b).
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:2d-newton}: Newton Polygons in \texorpdfstring{$K[x,y]$}{K[x,y]}}\label{sec:2d-newton}
 
-For any proper height-$2$ monomial ideal $I \subset S = K[x,y]$ with pure-power minima $a, b \ge 1$, its Newton polyhedron is $\NP(I) := \operatorname{conv}(\log I) + \RR_{\ge 0}^2 \subset \RR_{\ge 0}^2$. Because $G(I)$ is finite and contains $(0,b)$ and $(a,0)$ with no point on the open coordinate axes below them, the compact lower boundary $H(I)$ of $\NP(I)$ is a finite polygonal chain connecting vertices
+For any proper height-$2$ monomial ideal $I \subset S = K[x,y]$ with pure-power minima $a, b \in \ZZ_{\ge 1}$, its Newton polyhedron is $\NP(I) := \operatorname{conv}(\log I) + \RR_{\ge 0}^2 \subset \RR_{\ge 0}^2$. Because $G(I)$ is finite and $\log G(I)$ contains $(0,b)$ and $(a,0)$ with no point on the open coordinate axes below them, the compact lower boundary $H(I)$ of $\NP(I)$ is a finite polygonal chain connecting strictly extreme vertices
 \[
   (0, b) = v_0,\; v_1,\; \dots,\; v_{t(I)} = (a, 0)
 \]
@@ -195,170 +202,156 @@ with $t(I) \ge 1$, such that every vertex $v_j$ belongs to $\log G(I)$ and the e
 \[
   -\infty < \frac{\Delta y_1}{\Delta x_1} < \frac{\Delta y_2}{\Delta x_2} < \dots < \frac{\Delta y_{t(I)}}{\Delta x_{t(I)}} < 0.
 \]
-(Here vertices are taken strictly extreme, so consecutive edges never have equal slope.)
 
 \begin{lemma}[Positive-Normal Minimality]\label{lem:pos-normal-min}
-Let $L \subset K[x_1,\dots,x_d]$ be a monomial ideal and let $w \in \RR_{>0}^d$ be a strictly positive weight vector. If $u \in \log L$ satisfies $\langle w, u \rangle = \min_{v \in \log L} \langle w, v \rangle$, then $x^u \in G(L)$.
+Let $L \subset K[x_1,\dots,x_d]$ be a nonzero monomial ideal and let $w \in \RR_{>0}^d$ be a strictly positive weight vector. If $u \in \log L$ satisfies $\langle w, u \rangle \le \langle w, v \rangle$ for all $v \in \log L$, then $x^u \in G(L)$.
 \end{lemma}
 
 \begin{proof}
-Suppose $x^v \in L$ properly divides $x^u$, so $v \le u$ and $v_i < u_i$ for some $i \in [d]$. Because $w_j > 0$ for all $j \in [d]$, we have $\langle w, v \rangle < \langle w, u \rangle$, contradicting the minimality of $\langle w, u \rangle$.
+Suppose $x^v \in L$ properly divides $x^u$, so $v \le u$ and $v_i < u_i$ for some $i \in [d]$. Because $w_j > 0$ for all $j \in [d]$, we have $\langle w, v \rangle < \langle w, u \rangle$, contradicting the hypothesis.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:2d-newton}]
-(a) For the product $L := I_1 \cdots I_k$, we have $\log L = \sum_{r=1}^k \log I_r + \NN^2$, so the Newton polyhedron is the Minkowski sum
-\[
-  \NP(L) = \sum_{r=1}^k \NP(I_r).
-\]
-Consider the multiset $\mathcal{E} := \bigsqcup_{r=1}^k \{e_{r,1},\dots,e_{r,t(I_r)}\}$ of all $T := \sum_{r=1}^k t(I_r)$ bounded edges from the lower boundaries $H(I_1),\dots,H(I_k)$. Sort the elements of $\mathcal{E}$ as $e_{(1)}, e_{(2)}, \dots, e_{(T)}$ in weakly increasing order of slope, breaking ties arbitrarily while preserving the original index order among edges from the same factor $I_r$. Define the partial sums
+(a) Put $L := I_1 \cdots I_k$. Since $\log L = \sum_{r=1}^k \log I_r$, we have the Minkowski-sum identity $\NP(L) = \sum_{r=1}^k \NP(I_r)$. Let $\mathcal{E} := \bigsqcup_{r=1}^k \{e_{r,1},\dots,e_{r,t(I_r)}\}$ be the multiset of all $T := \sum_{r=1}^k t(I_r)$ bounded edges from $H(I_1),\dots,H(I_k)$. Sort $\mathcal{E}$ as $e_{(1)}, \dots, e_{(T)}$ in weakly increasing order of slope, breaking ties arbitrarily. Define
 \[
   P_0 := \Bigl(0, \sum_{r=1}^k b_r\Bigr), \qquad P_m := P_0 + \sum_{j=1}^m e_{(j)} \quad (1 \le m \le T).
 \]
 We verify three properties:
 \begin{enumerate}
-  \item \emph{Membership in $\log L$:} For each $m \in \{0,\dots,T\}$ and each $r \in [k]$, the edges of $I_r$ appearing among $e_{(1)},\dots,e_{(m)}$ form a prefix $e_{r,1},\dots,e_{r,m_r}$ (since slopes within each $I_r$ strictly increase). Thus their contribution to $P_m$ is $(0, b_r) + \sum_{j=1}^{m_r} e_{r,j} = v_{r,m_r} \in \log G(I_r)$. Therefore $P_m = \sum_{r=1}^k v_{r,m_r} \in \log L$.
-  \item \emph{Pairwise distinctness:} Every edge $e_{(j)} = (\Delta x_{(j)}, \Delta y_{(j)})$ satisfies $\Delta x_{(j)} > 0$ and $\Delta y_{(j)} < 0$, so the first coordinate of $P_m$ strictly increases with $m$ (and the second strictly decreases). Hence $P_0, P_1, \dots, P_T$ are $T + 1$ distinct lattice points.
-  \item \emph{Minimality in $G(L)$:} For any edge $e_{(j)}$ of slope $s_{(j)} = -p/q$ ($p, q > 0$), set $w := (p, q) \in \RR_{>0}^2$. For each factor $r \in [k]$, the linear functional $\langle w, \cdot \rangle$ is minimized on $\NP(I_r)$ precisely along the unique vertex or edge where the slope transitions across $s_{(j)}$. Because $e_{(1)},\dots,e_{(T)}$ is sorted in weakly increasing slope order, for any $m$ immediately before or after an edge of slope $s_{(j)}$, every factor $r$ has placed exactly those edges with slope $< s_{(j)}$ plus some prefix of edges of slope $= s_{(j)}$ (at most one, since slopes in $I_r$ strictly increase). Thus its vertex $v_{r,m_r}$ minimizes $\langle w, \cdot \rangle$ on $\NP(I_r)$. Summing over $r \in [k]$ shows that $P_m$ minimizes $\langle w, \cdot \rangle$ on $\NP(L)$, hence on $\log L$. By Lemma~\ref{lem:pos-normal-min}, $x^{P_m} \in G(L)$ for all $0 \le m \le T$ (using the normal of $e_{(m)}$ for $m \ge 1$ and of $e_{(1)}$ for $m = 0$).
+  \item \emph{Membership in $\log L$:} Since the edge slopes within each factor $I_r$ strictly increase, for every $m \in \{0,\dots,T\}$ and every $r \in [k]$, the edges of $I_r$ appearing among $e_{(1)},\dots,e_{(m)}$ form a prefix $e_{r,1},\dots,e_{r,m_r}$. Their contribution to $P_m$ is $(0, b_r) + \sum_{j=1}^{m_r} e_{r,j} = v_{r,m_r} \in \log G(I_r)$, so $P_m = \sum_{r=1}^k v_{r,m_r} \in \log L$.
+  \item \emph{Distinctness:} Every edge $e_{(j)} = (\Delta x_{(j)}, \Delta y_{(j)})$ satisfies $\Delta x_{(j)} > 0$ and $\Delta y_{(j)} < 0$, so $P_{m,1}$ strictly increases (and $P_{m,2}$ strictly decreases) with $m$. Thus $P_0,\dots,P_T$ are $T + 1$ distinct vectors.
+  \item \emph{Minimality in $G(L)$:} For any slope $s = -p/q$ ($p, q > 0$) occurring in $\mathcal{E}$, set $w := (p, q) \in \RR_{>0}^2$. For any edge $e = (\Delta x, \Delta y)$ with $\Delta x > 0$,
+  \[
+    \langle w, e \rangle = p \Delta x + q \Delta y = q \Delta x \Bigl(\frac{\Delta y}{\Delta x} - s\Bigr),
+  \]
+  which is negative if the slope of $e$ is $< s$, zero if it is $= s$, and positive if it is $> s$. Hence on each $\NP(I_r)$, the linear functional $\langle w, \cdot \rangle$ is minimized precisely at every vertex $v_{r,m_r}$ such that all edges of $I_r$ before $v_{r,m_r}$ have slope $\le s$ and all edges after $v_{r,m_r}$ have slope $\ge s$ (including the endpoints $v_{r,0}$ or $v_{r,t(I_r)}$ when all slopes of $I_r$ are $\ge s$ or $\le s$, respectively). Taking $s$ to be the slope of $e_{(m)}$ (for $m \ge 1$) or of $e_{(1)}$ (for $m = 0$), every factor's prefix $v_{r,m_r}$ in $P_m$ satisfies this condition. Summing over $r \in [k]$ shows $\langle w, P_m \rangle \le \langle w, v \rangle$ for all $v \in \NP(L)$, hence for all $v \in \log L$. By Lemma~\ref{lem:pos-normal-min}, $x^{P_m} \in G(L)$ for all $0 \le m \le T$.
 \end{enumerate}
-Hence $\mu(L) = |G(L)| \ge T + 1 = 1 + \sum_{r=1}^k t(I_r) \ge k + 1$. By Lemma~\ref{lem:socle-irred}(d), $\type(S/L) = \mu(L) - 1 \ge \sum_{r=1}^k t(I_r) \ge k$.
+Hence $\mu(L) = |G(L)| \ge T + 1 = 1 + \sum_{r=1}^k t(I_r) \ge k + 1$, and Lemma~\ref{lem:socle-irred}(d) gives $\type(S/L) = \mu(L) - 1 \ge \sum_{r=1}^k t(I_r) \ge k$.
 
-(b) Assume $\mu(L) = k + 1$. Since $\mu(L) \ge 1 + \sum_{r=1}^k t(I_r) \ge k + 1$, equality forces $t(I_r) = 1$ for every $r \in [k]$, proving~(i). Consequently, $H(I_r)$ is the single segment from $(0, b_r)$ to $(a_r, 0)$ with edge vector $e_r = (a_r, -b_r)$.
+(b) Assume $\mu(L) = k + 1$. Then $1 + \sum_{r=1}^k t(I_r) = k + 1$, forcing $t(I_r) = 1$ for all $r \in [k]$, proving~(i). Each $H(I_r)$ is therefore the single segment from $(0, b_r)$ to $(a_r, 0)$ with edge vector $e_r = (a_r, -b_r)$, and the $k + 1$ points $P_0,\dots,P_k$ exhaust $\log G(L)$.
 
-For~(ii), let $x^u y^v \in G(I_r)$ be a mixed generator ($0 < u < a_r$, $0 < v < b_r$). If $u/a_r + v/b_r < 1$, then $(u,v)$ lies strictly below the line segment joining $(0,b_r)$ to $(a_r,0)$, forcing $t(I_r) \ge 2$, contradicting~(i). If $u/a_r + v/b_r = 1$, then $(u,v)$ lies on the open segment between $(0,b_r)$ and $(a_r,0)$. In the sorted sequence $e_{(1)},\dots,e_{(k)}$, let $e_r = e_{(j)}$ and let $w = (b_r, a_r) \in \RR_{>0}^2$. Then $Q := P_{j-1} + (u, v - b_r)$ equals $(u, v) + \sum_{s \ne r} v_{s,m_s} \in \log L$, satisfies $\langle w, Q \rangle = \langle w, P_{j-1} \rangle = \min_{v' \in \log L} \langle w, v' \rangle$ (since $b_r u + a_r(v - b_r) = 0$), and has first coordinate strictly between $P_{j-1,1}$ and $P_{j,1}$. By Lemma~\ref{lem:pos-normal-min}, $x^Q \in G(L)$, giving at least $k + 2$ distinct generators in $G(L)$, contradicting $\mu(L) = k + 1$. Thus $u/a_r + v/b_r > 1$.
+For~(ii), let $x^u y^v \in G(I_r)$ be mixed ($0 < u < a_r$, $0 < v < b_r$). If $u/a_r + v/b_r < 1$, then $(u,v)$ lies strictly below the segment joining $(0,b_r)$ to $(a_r,0)$, forcing $t(I_r) \ge 2$, contradicting~(i). If $u/a_r + v/b_r = 1$, let $e_r = e_{(j)}$ and $w = (b_r, a_r) \in \RR_{>0}^2$. Then $Q := P_{j-1} + (u, v - b_r) = (u,v) + \sum_{s \ne r} v_{s,m_s} \in \log L$ satisfies $\langle w, Q \rangle = \langle w, P_{j-1} \rangle$ (since $b_r u + a_r(v - b_r) = 0$) and $P_{j-1,1} < Q_1 < P_{j,1}$. By Lemma~\ref{lem:pos-normal-min}, $x^Q \in G(L)$, contradicting $|G(L)| = k + 1$.
 
-For~(iii), suppose $r \ne s$ satisfy $a_r/b_r = a_s/b_s$ and $(a_r, b_r) \ne (a_s, b_s)$. Then the edge vectors $e_r = (a_r, -b_r)$ and $e_s = (a_s, -b_s)$ have equal slope $-b_r/a_r$ and are distinct. Arrange the tie-breaking order in $\mathcal{E}$ so that $e_r = e_{(j)}$ and $e_s = e_{(j+1)}$ are adjacent, yielding $P_j = P_{j-1} + e_r \in \log G(L)$. Swapping $e_r$ and $e_s$ preserves all other partial sums and yields the distinct point $P'_j := P_{j-1} + e_s \ne P_j$, which also minimizes $\langle w, \cdot \rangle$ for $w = (b_r, a_r) \in \RR_{>0}^2$ and hence belongs to $\log G(L)$ by Lemma~\ref{lem:pos-normal-min}. Thus $|G(L)| \ge k + 2$, a contradiction.
+For~(iii), suppose $r \ne s$ satisfy $a_r/b_r = a_s/b_s$ and $(a_r, b_r) \ne (a_s, b_s)$. Break ties so that $e_r = e_{(j)}$ and $e_s = e_{(j+1)}$ are adjacent. Swapping $e_r$ and $e_s$ leaves all partial sums unchanged except $P_j$, which is replaced by $P'_j := P_{j-1} + e_s$. Because $e_r \ne e_s$ and both have strictly positive first coordinate, $P'_j \ne P_j$ and $P_{j-1,1} < P'_{j,1} < P_{j+1,1}$, so $P'_j \notin \{P_0,\dots,P_k\}$. By part~(a), $x^{P'_j} \in G(L)$ (with $w = (b_r, a_r)$), contradicting $|G(L)| = k + 1$.
 
-(c) Assume $k \ge 2$ and $a_r/b_r = p/q$ ($\gcd(p,q) = 1$) for all $r \in [k]$. If $I_r = (x^{\lambda p}, y^{\lambda q})$ for every $r \in [k]$, then $I_1 \cdots I_k = (x^{\lambda p}, y^{\lambda q})^k$, whose minimal generating set $\{x^{s\lambda p} y^{(k-s)\lambda q} : 0 \le s \le k\}$ has cardinality $k + 1$. Conversely, assume $\mu(I_1 \cdots I_k) = k + 1$. By~(b)(iii), there is a single integer $\lambda \ge 1$ such that $(a_r, b_r) = (\lambda p, \lambda q)$ for every $r \in [k]$, and the $k + 1$ boundary points $P_s = (s\lambda p, (k-s)\lambda q)$ ($0 \le s \le k$) all belong to $\log G(L)$. Suppose for contradiction that some $I_r$ contains a mixed minimal generator $x^u y^v \in G(I_r)$. Because $x^{\lambda p}, y^{\lambda q} \in I_r$, minimality gives $0 < u < \lambda p$ and $0 < v < \lambda q$. Consider the monomial
+(c) Assume $\mu(L) = k + 1$. By part~(a), $t(I_r) = 1$ for all $r \in [k]$ and $\log G(L) = \{P_0,\dots,P_k\}$. Suppose some $I_r$ (at position $j$ in the sorted sequence $e_{(1)},\dots,e_{(k)}$) contains a mixed minimal generator $x^u y^v \in G(I_r)$, so $0 < u < a_r$ and $0 < v < b_r$. Define $Q := P_{j-1} + (u, v - b_r) \in \log L$. Its coordinates satisfy
 \[
-  w := x^{(k-1)\lambda p + u} y^v = \Bigl(\prod_{t \ne r} x^{\lambda p}\Bigr) x^u y^v \in L.
+  P_{j-1,1} < Q_1 < P_{j,1} \qquad \text{and} \qquad P_{j,2} < Q_2 < P_{j-1,2}.
 \]
-No $P_s$ ($0 \le s \le k$) divides $w$: for $s = k$, we have $k\lambda p > (k-1)\lambda p + u$ (since $u < \lambda p$); for $0 \le s \le k - 1$, we have $(k-s)\lambda q \ge \lambda q > v$ (since $v < \lambda q$). Hence a minimal generator of $L$ dividing $w$ cannot belong to $\{x^{P_0},\dots,x^{P_k}\}$, forcing $\mu(L) \ge k + 2$, a contradiction. Therefore $I_r = (x^{\lambda p}, y^{\lambda q})$ for all $r \in [k]$.
+No $P_m$ ($0 \le m \le k$) satisfies $P_m \le Q$: for $m \le j - 1$, $P_{m,2} \ge P_{j-1,2} > Q_2$; for $m \ge j$, $P_{m,1} \ge P_{j,1} > Q_1$. This contradicts $\log G(L) = \{P_0,\dots,P_k\}$. Hence every $I_r = (x^{a_r}, y^{b_r})$ is a pure-power complete intersection.
+
+Relabel the factors so that the edge sequence $e_1,\dots,e_k$ has weakly increasing slopes $-b_1/a_1 \le \dots \le -b_k/a_k$. For each $j \in \{1,\dots,k-1\}$, the vector $Q := P_{j-1} + (a_{j+1}, -b_{j+1})$ lies in $\log L$ (obtained by replacing the $x$-choice of factor $j$ with that of factor $j+1$). Because $\log G(L) = \{P_0,\dots,P_k\}$, some $P_m$ satisfies $P_m \le Q$. Since $Q_1 = P_{j-1,1} + a_{j+1} < P_{j-1,1} + a_j + a_{j+1} = P_{j+1,1}$, we have $m \le j$; since $Q_2 = P_{j-1,2} - b_{j+1} < P_{j-1,2}$, we have $m \ge j$. Thus $m = j$, so $P_j \le Q$, which gives $a_j \le a_{j+1}$ and $b_j \ge b_{j+1}$.
+
+Conversely, suppose $I_r = (x^{a_r}, y^{b_r})$ with $a_1 \le \dots \le a_k$ and $b_1 \ge \dots \ge b_k$. For every subset $T \subseteq [k]$ of cardinality $s := |T|$, we have $\sum_{r \in T} a_r \ge \sum_{r=1}^s a_r = P_{s,1}$ and $\sum_{r \notin T} b_r \ge \sum_{r=s+1}^k b_r = P_{s,2}$, so $x^{P_s}$ divides $x^{\sum_{r \in T} a_r} y^{\sum_{r \notin T} b_r}$. Hence $\log G(L) = \{P_0,\dots,P_k\}$ and $\mu(L) = k + 1$.
+
+Finally, if $a_r/b_r = p/q$ ($\gcd(p,q) = 1$) for all $r \in [k]$, then $a_r = \lambda_r p$ and $b_r = \lambda_r q$ for positive integers $\lambda_r$; the opposing monotonicity $\lambda_{\sigma(1)} \le \dots \le \lambda_{\sigma(k)}$ and $\lambda_{\sigma(1)} \ge \dots \ge \lambda_{\sigma(k)}$ holds iff all $\lambda_r$ are equal.
 \end{proof}
 
 \section{Proofs of Theorems~\ref{thm:full-supp} and~\ref{thm:mu-all}: Log-Tropical Optimization and Hall's Theorem}\label{sec:full-supp}
 
 \begin{proof}[Proof of Theorem~\ref{thm:full-supp}]
-If $d = 1$, then $I_1 \cdots I_k = (x_1^{a_1 + \dots + a_k})$ with $a_r \ge 1$, so the unique minimal generator has exponent $\sum_r a_r \ge k \ge 1$, which has full support $[1]$. Assume now $d \ge 2$ and $k \ge d$.
+If $d = 1$, then $I_1 \cdots I_k = (x_1^{a_1 + \dots + a_k})$ with $a_r \ge 1$, so $|G_{[1]}(I_1 \cdots I_k)| = 1$ (which satisfies both $1 \ge 1$ and $1 \ge d$). Assume now $d \ge 2$ and $k \ge d$.
 
-For each $r \in [k]$, let $a_{r,i} := \min\{a \ge 1 : x_i^a \in I_r\} \ge 1$, and set $A := \max_{r \in [k],\, i \in [d]} a_{r,i} \ge 1$. For any $y = (y_1,\dots,y_d) \in \RR^d$, write $e^y := (e^{y_1},\dots,e^{y_d}) \in \RR_{>0}^d$ and define
+For each $r \in [k]$, let $a_{r,i} := \min\{a \in \ZZ_{\ge 1} : x_i^a \in I_r\}$, and set $A := \max_{r \in [k],\, i \in [d]} a_{r,i} \ge 1$. For $y \in \RR^d$, write $e^y := (e^{y_1},\dots,e^{y_d}) \in \RR_{>0}^d$ and define
 \[
   \sigma_r(e^y) := \min_{u \in \log G(I_r)} \langle e^y, u \rangle > 0, \qquad
   \Phi(y) := \sum_{r=1}^k \log \sigma_r(e^y) - \frac{k}{d} \sum_{i=1}^d y_i.
 \]
-(Note that each $u \in \log G(I_r)$ is nonzero since $I_r$ is proper, so $\langle e^y, u \rangle > 0$.)
+(Each $u \in \log G(I_r)$ is nonzero because $I_r$ is proper, so $\langle e^y, u \rangle > 0$.)
 
-\emph{Step 1: Existence of a global maximizer.} For any $t \in \RR$ and $y \in \RR^d$, we have $\sigma_r(e^{y + t\mathbf{1}}) = e^t \sigma_r(e^y)$, so
+\emph{Step 1: Existence of a global maximizer.} For all $t \in \RR$ and $y \in \RR^d$, $\sigma_r(e^{y + t\mathbf{1}}) = e^t \sigma_r(e^y)$ implies $\Phi(y + t\mathbf{1}) = \Phi(y)$. Thus $\sup_{\RR^d} \Phi = \sup_H \Phi$, where $H := \{y \in \RR^d : \sum_{i=1}^d y_i = 0\}$. For any $y \in H$, writing $y_{\min} = \min_i y_i$ and $y_{\max} = \max_i y_i$, we have $0 = \sum_{i=1}^d y_i \ge y_{\max} + (d-1)y_{\min}$, hence $y_{\min} \le -y_{\max}/(d-1)$. Whether $\|y\|_\infty = y_{\max}$ or $\|y\|_\infty = -y_{\min}$, we get $y_{\min} \le -\|y\|_\infty/(d-1)$. Choosing $i^* \in [d]$ with $y_{i^*} = y_{\min}$, the pure power $a_{r,i^*} e_{i^*} \in \log G(I_r)$ gives $\sigma_r(e^y) \le A e^{y_{\min}}$ for all $r \in [k]$, and therefore
 \[
-  \Phi(y + t\mathbf{1}) = \sum_{r=1}^k \bigl(\log \sigma_r(e^y) + t\bigr) - \frac{k}{d}\Bigl(\sum_{i=1}^d y_i + dt\Bigr) = \Phi(y).
+  \Phi(y) = \sum_{r=1}^k \log \sigma_r(e^y) \le k \log A - \frac{k}{d - 1} \|y\|_\infty \xrightarrow{\|y\|_\infty \to \infty} -\infty.
 \]
-Thus $\sup_{\RR^d} \Phi = \sup_H \Phi$, where $H := \{y \in \RR^d : \sum_{i=1}^d y_i = 0\}$. On $H$, $\Phi$ is continuous (being a finite sum of minima of continuous functions). Let $y \in H$, and let $y_{\min} := \min_i y_i$ and $y_{\max} := \max_i y_i$. From $\sum_{i=1}^d y_i = 0$ we obtain $y_{\max} + (d-1)y_{\min} \le 0$, so $y_{\min} \le -y_{\max}/(d-1)$. Since either $\|y\|_\infty = y_{\max}$ or $\|y\|_\infty = -y_{\min}$, in both cases (as $d - 1 \ge 1$) we have
-\[
-  y_{\min} \le -\frac{\|y\|_\infty}{d - 1}.
-\]
-Choosing $i^* \in [d]$ with $y_{i^*} = y_{\min}$, the pure power $a_{r,i^*} e_{i^*} \in \log G(I_r)$ yields $\sigma_r(e^y) \le a_{r,i^*} e^{y_{\min}} \le A e^{y_{\min}}$ for every $r \in [k]$. Consequently, for all $y \in H$,
-\[
-  \Phi(y) = \sum_{r=1}^k \log \sigma_r(e^y) \le k \log A + k y_{\min} \le k \log A - \frac{k}{d - 1} \|y\|_\infty \xrightarrow{\|y\|_\infty \to \infty} -\infty.
-\]
-Hence the nonempty superlevel set $\{y \in H : \Phi(y) \ge \Phi(0)\}$ is closed and bounded (compact) in $H$. By continuity, $\Phi$ attains a global maximum at some $y^* \in H$, which by translation invariance is a global maximum on all of $\RR^d$.
+Hence the nonempty set $M_{\max} := \arg\max_{y \in H} \Phi(y)$ exists and is compact. Choose $y^* \in M_{\max}$ maximizing the Euclidean norm $\|y\|_2$ (used in Step~4). By translation invariance, $y^*$ is a global maximizer of $\Phi$ on $\RR^d$.
 
-\emph{Step 2: First-order optimality and hyperplane separation.} Put $w^* := e^{y^*} \in \RR_{>0}^d$, $\sigma_r := \sigma_r(w^*) > 0$, and let
-\[
-  F_r := \{u \in \log G(I_r) : \langle w^*, u \rangle = \sigma_r\} \ne \emptyset \qquad (r \in [k]).
-\]
-For each $r \in [k]$ and each $u \in F_r$, define the probability vector $q_{r,u} \in \RR_{\ge 0}^d$ by
-\[
-  q_{r,u,i} := \frac{w^*_i u_i}{\sigma_r} \ge 0, \qquad \sum_{i=1}^d q_{r,u,i} = \frac{\langle w^*, u \rangle}{\sigma_r} = 1.
-\]
-Fix any direction $v \in \RR^d$. For each $r \in [k]$, every $u \in \log G(I_r) \setminus F_r$ satisfies the strict inequality $\langle w^*, u \rangle > \sigma_r$. Since $\log G(I_r)$ is finite, continuity implies that there exists $\varepsilon_v > 0$ such that for all $\varepsilon \in (0, \varepsilon_v]$, the minimum $\min_{u \in \log G(I_r)} \log \langle e^{y^* + \varepsilon v}, u \rangle$ is attained inside $F_r$ for every $r \in [k]$. For each $u \in F_r$, the smooth function $\varepsilon \mapsto \log \langle e^{y^* + \varepsilon v}, u \rangle$ has derivative $\sum_{i=1}^d \frac{w^*_i u_i}{\sigma_r} v_i = \langle q_{r,u}, v \rangle$ at $\varepsilon = 0$. Since $F_r$ is finite, taking $\varepsilon \to 0^+$ yields the one-sided directional derivative
-\[
-  \Phi'(y^*; v) := \lim_{\varepsilon \to 0^+} \frac{\Phi(y^* + \varepsilon v) - \Phi(y^*)}{\varepsilon} = \sum_{r=1}^k \min_{u \in F_r} \langle q_{r,u}, v \rangle - \langle \alpha, v \rangle,
-\]
-where $\alpha := (k/d)\mathbf{1} \in \RR^d$. Because $y^*$ is a global maximizer of $\Phi$, we have $\Phi'(y^*; v) \le 0$ for every $v \in \RR^d$, i.e.,
-\begin{equation}\label{eq:support-ineq}
-  \sum_{r=1}^k \min_{u \in F_r} \langle q_{r,u}, v \rangle \le \langle \alpha, v \rangle \qquad (\forall v \in \RR^d).
-\end{equation}
-Consider the Minkowski sum of polytopes
-\[
-  Q := \sum_{r=1}^k \operatorname{conv}\{q_{r,u} : u \in F_r\} \subset \RR^d.
-\]
-Clearly $Q$ is nonempty, compact, and convex. Moreover, for every $v \in \RR^d$,
-\[
-  \min_{q \in Q} \langle q, v \rangle = \sum_{r=1}^k \min_{u \in F_r} \langle q_{r,u}, v \rangle.
-\]
-If $\alpha \notin Q$, then by the strict hyperplane separation theorem in $\RR^d$, there would exist $v \in \RR^d$ such that $\langle \alpha, v \rangle < \min_{q \in Q} \langle q, v \rangle$, contradicting~\eqref{eq:support-ineq}. Therefore $\alpha \in Q$.
+\emph{Step 2: First-order optimality and hyperplane separation.} Set $w^* := e^{y^*} \in \RR_{>0}^d$, $\sigma_r := \sigma_r(w^*) > 0$, and $F_r := \{u \in \log G(I_r) : \langle w^*, u \rangle = \sigma_r\} \ne \emptyset$. For $r \in [k]$ and $u \in F_r$, define the probability vector $q_{r,u} \in \RR_{\ge 0}^d$ by $q_{r,u,i} := w^*_i u_i / \sigma_r$, so $\sum_{i=1}^d q_{r,u,i} = 1$.
 
-\emph{Step 3: Hall's marriage theorem and construction of $x^u$.} Since $\alpha \in Q$, there exist convex weights $c_{r,u} \ge 0$ ($r \in [k]$, $u \in F_r$) with $\sum_{u \in F_r} c_{r,u} = 1$ such that the matrix
+For any direction $v \in \RR^d$, because $\log G(I_r)$ is finite and every $u \in \log G(I_r) \setminus F_r$ has $\langle w^*, u \rangle > \sigma_r$, continuity ensures that for all sufficiently small $\varepsilon > 0$ the minimum $\sigma_r(e^{y^* + \varepsilon v})$ is attained inside $F_r$ for every $r \in [k]$. Differentiating each smooth branch $\varepsilon \mapsto \log \langle e^{y^* + \varepsilon v}, u \rangle$ at $\varepsilon = 0$ yields derivative $\langle q_{r,u}, v \rangle$. Because $F_r$ is finite, the one-sided directional derivative of $\Phi$ at $y^*$ satisfies
 \[
-  p_{r,i} := \sum_{u \in F_r} c_{r,u} q_{r,u,i} \ge 0 \qquad (r \in [k],\; i \in [d])
+  \Phi'(y^*; v) = \sum_{r=1}^k \min_{u \in F_r} \langle q_{r,u}, v \rangle - \langle \alpha, v \rangle \le 0 \qquad (\forall v \in \RR^d),
 \]
-satisfies both
-\[
-  \sum_{i=1}^d p_{r,i} = 1 \quad (\forall r \in [k]) \qquad \text{and} \qquad \sum_{r=1}^k p_{r,i} = \alpha_i = \frac{k}{d} \quad (\forall i \in [d]).
-\]
-Define a bipartite graph $\mathcal{B}$ on vertex bipartition $[d] \sqcup [k]$ by placing an edge $(i, r)$ whenever there exists $u \in F_r$ with $u_i > 0$. Notice that $p_{r,i} > 0$ implies $(i, r)$ is an edge of $\mathcal{B}$ (since $w^*_i > 0$ and $\sigma_r > 0$). For any subset $S \subseteq [d]$, let $N_{\mathcal{B}}(S) \subseteq [k]$ be its neighborhood in $\mathcal{B}$. If $r \notin N_{\mathcal{B}}(S)$, then $p_{r,i} = 0$ for all $i \in S$. Therefore, using $k \ge d$,
-\[
+where $\alpha := (k/d)\mathbf{1}$. Setting $Q := \sum_{r=1}^k \operatorname{conv}\{q_{r,u} : u \in F_r\} \subset \RR^d$ (nonempty, compact, and convex), we have $\min_{q \in Q} \langle q, v \rangle = \sum_{r=1}^k \min_{u \in F_r} \langle q_{r,u}, v \rangle \le \langle \alpha, v \rangle$ for all $v \in \RR^d$. By the strict hyperplane separation theorem, $\alpha \in Q$.
+
+\emph{Step 3: Hall matching and proof of~(a).} From $\alpha \in Q$, there exist convex weights $c_{r,u} \ge 0$ ($\sum_{u \in F_r} c_{r,u} = 1$) such that $p_{r,i} := \sum_{u \in F_r} c_{r,u} q_{r,u,i} \ge 0$ satisfies $\sum_{i=1}^d p_{r,i} = 1$ for all $r \in [k]$ and $\sum_{r=1}^k p_{r,i} = k/d$ for all $i \in [d]$. Form the bipartite graph $\mathcal{B}$ on $[d] \sqcup [k]$ with an edge $(i, r)$ whenever some $u \in F_r$ has $u_i > 0$. Since $p_{r,i} > 0$ implies $(i, r)$ is an edge of $\mathcal{B}$, every $S \subseteq [d]$ satisfies
+\begin{equation}\label{eq:hall-ineq}
   |N_{\mathcal{B}}(S)| = \sum_{r \in N_{\mathcal{B}}(S)} \sum_{i=1}^d p_{r,i} \ge \sum_{r \in N_{\mathcal{B}}(S)} \sum_{i \in S} p_{r,i} = \sum_{i \in S} \sum_{r=1}^k p_{r,i} = \frac{k}{d} |S| \ge |S|.
-\]
-By Hall's marriage theorem, $\mathcal{B}$ admits a matching saturating $[d]$, i.e., an injective map $\pi : [d] \hookrightarrow [k]$ such that for each $i \in [d]$ there exists $u^{(\pi(i))} \in F_{\pi(i)}$ with $u^{(\pi(i))}_i > 0$. For each $r \in [k] \setminus \operatorname{im}(\pi)$, choose an arbitrary $u^{(r)} \in F_r$. Set
+\end{equation}
+By Hall's marriage theorem, there exists an injective map $\pi : [d] \hookrightarrow [k]$ and active vectors $u^{(\pi(i))} \in F_{\pi(i)}$ with $u^{(\pi(i))}_i \ge 1$ for all $i \in [d]$. Choosing arbitrary $u^{(r)} \in F_r$ for $r \notin \operatorname{im}(\pi)$ and setting $u := \sum_{r=1}^k u^{(r)} \in \log(I_1 \cdots I_k)$, we obtain $\supp(u) = [d]$. Moreover, every $v \in \log(I_1 \cdots I_k)$ satisfies $v \ge v^{(1)} + \dots + v^{(k)}$ for some $v^{(r)} \in \log G(I_r)$, whence $\langle w^*, v \rangle \ge \sum_r \sigma_r = \langle w^*, u \rangle$ (since $w^* \in \RR_{>0}^d$). By Lemma~\ref{lem:pos-normal-min}, $x^u \in G_{[d]}(I_1 \cdots I_k)$, proving~(a).
+
+\emph{Step 4: Span dimension and proof of~(b).} Assume now $k > d$, and recall that $y^* \in M_{\max}$ was chosen to maximize $\|y\|_2$. Consider the linear subspace
 \[
-  u := \sum_{r=1}^k u^{(r)} \in \log(I_1 \cdots I_k).
+  D := \operatorname{span}\{q_{r,u} - q_{r,v} : u, v \in F_r,\; r \in [k]\} \subseteq H
 \]
-Then for every $i \in [d]$, $u_i \ge u^{(\pi(i))}_i \ge 1$, so $\supp(x^u) = [d]$. Finally, every $v \in \log(I_1 \cdots I_k)$ satisfies $v \ge v^{(1)} + \dots + v^{(k)}$ for some $v^{(r)} \in \log G(I_r)$, and because $w^* \in \RR_{>0}^d$,
+(contained in $H$ since every $q_{r,u}$ has coordinate sum $1$). We claim $D = H$. Suppose for contradiction there exists a nonzero $z \in H \cap D^\perp$. Then for each $r \in [k]$, $\langle q_{r,u}, z \rangle$ takes a constant value $m_r$ across all $u \in F_r$. Taking the inner product of $\sum_{r,u} c_{r,u} q_{r,u} = \alpha$ with $z \in H$ yields
 \[
-  \langle w^*, v \rangle \ge \sum_{r=1}^k \langle w^*, v^{(r)} \rangle \ge \sum_{r=1}^k \sigma_r = \sum_{r=1}^k \langle w^*, u^{(r)} \rangle = \langle w^*, u \rangle.
+  \sum_{r=1}^k m_r = \sum_{r=1}^k \sum_{u \in F_r} c_{r,u} \langle q_{r,u}, z \rangle = \langle \alpha, z \rangle = \frac{k}{d} \sum_{i=1}^d z_i = 0.
 \]
-By Lemma~\ref{lem:pos-normal-min}, $x^u \in G(I_1 \cdots I_k)$.
+For every $r \in [k]$ and $u \in F_r$, the smooth function $g_{r,u}(t) := \log \langle e^{y^* + tz}, u \rangle$ satisfies $g_{r,u}'(0) = m_r$ and is convex on $\RR$: writing $\theta_i(t) := e^{y^*_i + t z_i} u_i / \langle e^{y^* + tz}, u \rangle \ge 0$ ($\sum_i \theta_i(t) = 1$), direct differentiation gives $g_{r,u}''(t) = \sum_i \theta_i(t) z_i^2 - (\sum_i \theta_i(t) z_i)^2 \ge 0$ by Cauchy-Schwarz. Thus $g_{r,u}(t) \ge \log \sigma_r + t m_r$ for all $t \in \RR$. By finiteness of $\log G(I_r)$, there exists $\delta > 0$ such that for all $|t| \le \delta$, $\sigma_r(e^{y^* + tz})$ is attained in $F_r$ for all $r \in [k]$. Hence, for all $|t| \le \delta$ (using $z \in H$),
+\[
+  \Phi(y^* + tz) = \sum_{r=1}^k \min_{u \in F_r} g_{r,u}(t) \ge \sum_{r=1}^k (\log \sigma_r + t m_r) = \Phi(y^*) + t \sum_{r=1}^k m_r = \Phi(y^*).
+\]
+Global maximality forces $y^* \pm \delta z \in M_{\max}$. Yet $\|y^* + \delta z\|_2^2 + \|y^* - \delta z\|_2^2 = 2\|y^*\|_2^2 + 2\delta^2 \|z\|_2^2 > 2\|y^*\|_2^2$, contradicting the maximality of $\|y^*\|_2$. Thus $D = H$, so $\dim D = d - 1$.
+
+Now, since $k > d$, the inequality~\eqref{eq:hall-ineq} is strict for every nonempty $S \subseteq [d]$, giving $|N_{\mathcal{B}}(S)| \ge |S| + 1$. Consequently, for any fixed $r \in [k]$, deleting $r$ from $\mathcal{B}$ leaves a bipartite graph $\mathcal{B} - r$ satisfying $|N_{\mathcal{B}-r}(S)| \ge |S|$ for all $S \subseteq [d]$. By Hall's marriage theorem, $\mathcal{B} - r$ has a matching saturating $[d]$, yielding choices $u_r^{(s)} \in F_s$ ($s \ne r$) such that every coordinate $i \in [d]$ satisfies $(u_r^{(s)})_i \ge 1$ for some $s \ne r$. For each $u \in F_r$, the vector $w(r, u) := u + \sum_{s \ne r} u_r^{(s)}$ belongs to $\log(I_1 \cdots I_k)$, has full support $[d]$, and satisfies $\langle w^*, w(r, u) \rangle = \sum_{s=1}^k \sigma_s$, hence $x^{w(r, u)} \in G_{[d]}(I_1 \cdots I_k)$ by Lemma~\ref{lem:pos-normal-min}. Let $\mathcal{W} := \{w(r, u) : r \in [k],\; u \in F_r\} \subseteq \log G_{[d]}(I_1 \cdots I_k)$. For every $r \in [k]$ and $u, v \in F_r$, we have $w(r, u) - w(r, v) = u - v$ and $q_{r,u} - q_{r,v} = \sigma_r^{-1} \operatorname{diag}(w^*)(u - v)$. Because $\operatorname{diag}(w^*)$ is invertible, $\dim \operatorname{span}\{w - w' : w, w' \in \mathcal{W}\} \ge \dim D = d - 1$. Therefore $|\mathcal{W}| \ge d$, proving $|G_{[d]}(I_1 \cdots I_k)| \ge d$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:mu-all}]
-Let $L := I_1 \cdots I_k \subset S = K[x_1,\dots,x_n]$. Partition $G(L)$ by exact support:
-\[
-  G(L) = \bigsqcup_{\emptyset \ne A \subseteq [n]} G_A(L), \qquad G_A(L) := \{x^u \in G(L) : \supp(x^u) = A\}.
-\]
-For any nonempty subset $A \subseteq [n]$, let $\pi_A : S \to S_A := K[x_i : i \in A]$ be the $K$-algebra homomorphism sending $x_i \mapsto x_i$ for $i \in A$ and $x_j \mapsto 0$ for $j \notin A$. Then $\pi_A(L) = \pi_A(I_1) \cdots \pi_A(I_k)$ is a product of $k$ proper monomial ideals of height $|A|$ in $S_A$, and $G_A(L) = G_A(\pi_A(L))$ (because a monomial in $S_A$ belongs to $L$ iff it belongs to $\pi_A(L)$, and any monomial of $L$ dividing a monomial in $S_A$ must itself lie in $S_A$).
+Put $L := I_1 \cdots I_k \subset S = K[x_1,\dots,x_n]$ and partition $G(L) = \bigsqcup_{\emptyset \ne A \subseteq [n]} G_A(L)$, where $G_A(L) := \{x^u \in G(L) : \supp(x^u) = A\}$. For each nonempty $A \subseteq [n]$, the projection $\pi_A : S \to S_A := K[x_i : i \in A]$ sending $x_j \mapsto 0$ for $j \notin A$ satisfies $\pi_A(L) = \pi_A(I_1) \cdots \pi_A(I_k)$ (a product of $k$ proper height-$|A|$ monomial ideals in $S_A$) and $G_A(L) = G_A(\pi_A(L))$.
 \begin{itemize}
-  \item For each $A = \{i\}$ ($|A| = 1$), $\pi_{\{i\}}(L) = (x_i^{M_i})$ contributes $|G_{\{i\}}(L)| = 1$, totaling $n$ generators.
-  \item For each $A$ with $|A| = 2$, Theorem~\ref{thm:2d-newton}(a) gives $|G(\pi_A(L))| \ge k + 1$. Removing the two pure powers (which have support size $1$) yields $|G_A(L)| \ge k - 1$, totaling at least $(k - 1)\binom{n}{2}$ generators.
-  \item For each $A$ with $3 \le |A| \le \min(n, k)$, Theorem~\ref{thm:full-supp} gives $|G_A(L)| = |G_A(\pi_A(L))| \ge 1$, totaling at least $\sum_{d=3}^{\min(n,k)} \binom{n}{d}$ generators.
+  \item For $|A| = 1$: $|G_A(L)| = 1$, contributing $n$.
+  \item For $|A| = 2$: Theorem~\ref{thm:2d-newton}(a) yields $|G(\pi_A(L))| \ge k + 1$; removing the two pure powers gives $|G_A(L)| \ge k - 1$, contributing $(k - 1)\binom{n}{2}$.
+  \item For $3 \le |A| \le \min(n, k - 1)$: Theorem~\ref{thm:full-supp}(b) gives $|G_A(L)| \ge |A|$, contributing $\sum_{d=3}^{\min(n,k-1)} d\binom{n}{d}$.
+  \item If $3 \le k \le n$, then for $|A| = k$, Theorem~\ref{thm:full-supp}(a) gives $|G_A(L)| \ge 1$, contributing $\binom{n}{k}$.
 \end{itemize}
-Summing over these pairwise disjoint subsets yields the stated lower bound. For $n = 1$, the formula gives $1 = \binom{k}{k}$. For $n = 2$, it gives $2 + (k - 1) = k + 1 = \binom{k+1}{k}$. For $k = 1$, it gives $n = \binom{n}{1}$. For $k = 2$, it gives $n + \binom{n}{2} = \frac{n(n+1)}{2} = \binom{n+1}{2}$. For $k = 3$, it gives
+Summing these disjoint counts yields the stated bound. When $k \le 4$ (or $n \le 2$), every term matches $\binom{k-1}{d-1}$ for all $1 \le d \le \min(n, k)$ (since $\binom{k-1}{0}=1$, $\binom{k-1}{1}=k-1$, $\binom{k-1}{k-1}=1$, and for $k=4, d=3$ we have $\binom{3}{2}=3=d$). By Vandermonde's convolution,
 \[
-  n + 2\binom{n}{2} + \binom{n}{3} = \frac{n(n+1)(n+2)}{6} = \binom{n+2}{3}.
+  \sum_{d=1}^{\min(n,k)} \binom{n}{d}\binom{k-1}{d-1} = \sum_{d=1}^{\min(n,k)} \binom{n}{d}\binom{k-1}{k-d} = \binom{n+k-1}{k}.
 \]
-(Note that $\binom{n}{3} = 0$ for $n < 3$, so the identity holds for all $n \ge 1$.) For $n \ge 2$ and $k \ge 3$, $(k-1)\binom{n}{2} > \binom{n}{2}$, so the bound strictly exceeds $n + \binom{n}{2}$.
+Hence the bound equals $\binom{n+k-1}{k}$ whenever $n \le 2$ or $k \le 4$. Equality is attained by $I_1 = \dots = I_k = \mathfrak{m}$, since $\mu(\mathfrak{m}^k) = \binom{n+k-1}{k}$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:lift-loc}: Lifting and Arbitrary Height}\label{sec:lift}
 
 \begin{proof}[Proof of Theorem~\ref{thm:lift-loc}]
-(a) Let $L \subset S = K[x_1,\dots,x_n]$ ($n \ge 2$) be an $\mathfrak{m}$-primary monomial ideal, and let $\bar{L} = \pi_n(L) \subset \bar{S} = K[x_1,\dots,x_{n-1}]$ be the image under $x_n \mapsto 0$. Since $L$ is proper and contains pure powers $x_i^{M_i}$ ($M_i \ge 1$) for all $i \in [n]$, $\bar{L}$ is proper and contains $x_i^{M_i}$ for all $i \in [n-1]$, so $\bar{L}$ is $\bar{\mathfrak{m}}$-primary.
+(a) Let $L \subset S = K[x_1,\dots,x_n]$ ($n \ge 2$) be a proper $\mathfrak{m}$-primary monomial ideal, and let $\bar{L} = \pi_n(L) \subset \bar{S} = K[x_1,\dots,x_{n-1}]$ be the image under $x_n \mapsto 0$. Since $L$ is proper and contains pure powers $x_i^{M_i}$ ($M_i \ge 1$) for all $i \in [n]$, $\bar{L}$ is proper and contains $x_i^{M_i}$ for all $i \in [n-1]$, hence is $\bar{\mathfrak{m}}$-primary.
 
-For any $w' \in \mathcal{C}(\bar{L})$, we have $x^{w'} \notin \bar{L}$, hence $x^{w'} x_n^0 \notin L$. On the other hand, $x^{w'} x_n^{M_n} \in L$. Thus $t(w') := \max\{t \in \NN : x^{w'} x_n^t \notin L\}$ is well-defined and finite. Define $\phi(w') := (w', t(w')) \in \NN^n$. We claim $\phi(w') \in \mathcal{C}(L)$:
+For each $w' \in \mathcal{C}(\bar{L})$, we have $x^{w'} \notin \bar{L}$ (so $x^{w'} x_n^0 \notin L$) and $x^{w'} x_n^{M_n} \in L$. Thus $t(w') := \max\{t \in \NN : x^{w'} x_n^t \notin L\}$ is well-defined and finite. Define $\phi(w') := (w', t(w')) \in \NN^n$. Then $x^{\phi(w')} \notin L$ and $x_n x^{\phi(w')} \in L$. For every $j \in [n-1]$, since $x_j x^{w'} \in \bar{L}$, there exists $u \in \log G(L)$ with $u_n = 0$ and $x^u \mid x_j x^{w'}$, whence $x^u \mid x_j x^{\phi(w')}$ and $x_j x^{\phi(w')} \in L$. Thus $\phi : \mathcal{C}(\bar{L}) \to \mathcal{C}(L)$ is well-defined and clearly injective (the first $n-1$ coordinates recover $w'$), so $\type(S/L) = |\mathcal{C}(L)| \ge |\mathcal{C}(\bar{L})| = \type(\bar{S}/\bar{L})$ by Lemma~\ref{lem:socle-irred}(a).
+
+Now let $I_1,\dots,I_k \subset S$ be proper height-$n$ monomial ideals ($n, k \ge 2$), and put $L := I_1 \cdots I_k$. Applying Theorem~\ref{thm:huneke-monomial}(a) to $I_1$ and $I_2 \cdots I_k$ yields $\type(S/L) \ge n$. Iteratively projecting out variables down to $K[x_1, x_2]$ and applying Theorem~\ref{thm:2d-newton}(a) yields $\type(S/L) \ge \type(K[x_1, x_2]/\pi_{\{1,2\}}(L)) \ge k$. Hence $\type(S/L) \ge \max(n, k)$.
+
+Assume now $n \ge 3$ and $k \ge 3$.
 \begin{itemize}
-  \item By definition of $t(w')$, $x^{\phi(w')} \notin L$ and $x_n x^{\phi(w')} = x^{w'} x_n^{t(w')+1} \in L$.
-  \item For every $j \in [n-1]$, since $w' \in \mathcal{C}(\bar{L})$, we have $x_j x^{w'} \in \bar{L}$. Because $\bar{L}$ is generated by the monomials in $G(L)$ not involving $x_n$, there exists $u \in \log G(L)$ with $u_n = 0$ and $x^u \mid x_j x^{w'}$. Then $x^u \mid x_j x^{w'} x_n^{t(w')}$, so $x_j x^{\phi(w')} \in L$.
+  \item If $n \ge k \ge 3$ and $\type(S/L) = n$, then applying Theorem~\ref{thm:ci-eq}(i) to $I_1$ and $I_2 \cdots I_k$ forces $I_2 \cdots I_k$ to be a complete intersection, so $\mu(I_2 \cdots I_k) = n$. However, $I_2 \cdots I_k$ is a product of $k - 1 \ge 2$ proper height-$n$ monomial ideals, so Theorem~\ref{thm:mu-all} gives $\mu(I_2 \cdots I_k) \ge n + \binom{n}{2} > n$, a contradiction.
+  \item If $k \ge n \ge 3$ and $\type(S/L) = k$, then for every pair $\{i, j\} \subset [n]$ ($i < j$), Theorems~\ref{thm:2d-newton}(a) and~\ref{thm:lift-loc}(a) give $k \le \type(S_{\{i,j\}}/\pi_{\{i,j\}}(L)) \le \type(S/L) = k$. Hence the iterated lifting map $\phi_{\{i,j\}} : \mathcal{C}(\pi_{\{i,j\}}(L)) \to \mathcal{C}(L)$ is a bijection, so for every two distinct corners $u, v \in \mathcal{C}(L)$, their projections $(u_i, u_j)$ and $(v_i, v_j)$ are distinct and incomparable in $\NN^2$ (Lemma~\ref{lem:socle-irred}(d)). Pick any two distinct $u, v \in \mathcal{C}(L)$ (possible since $k \ge 3$). Consider the three differences $u_1 - v_1$, $u_2 - v_2$, and $u_3 - v_3$ (using $n \ge 3$). By the pigeonhole principle, at least two, say at indices $i < j$, share the same weak sign (both $\ge 0$ or both $\le 0$), making $(u_i, u_j)$ and $(v_i, v_j)$ comparable in $\NN^2$, a contradiction.
 \end{itemize}
-Therefore $\phi : \mathcal{C}(\bar{L}) \to \mathcal{C}(L)$ is well-defined. It is manifestly injective because the first $n - 1$ coordinates of $\phi(w')$ recover $w'$. By Lemma~\ref{lem:socle-irred}(a), $\type(S/L) = |\mathcal{C}(L)| \ge |\mathcal{C}(\bar{L})| = \type(\bar{S}/\bar{L})$.
+Thus $\type(S/L) \ge \max(n, k) + 1$ for all $n, k \ge 3$. When $\min(n, k) = 2$, equality $\type(S/L) = \max(n, k)$ is attained by $I_1 = \dots = I_k = \mathfrak{m}$ (giving $\type(S/\mathfrak{m}^2) = n$ for $k = 2$, and $\type(K[x,y]/\mathfrak{m}^k) = k$ for $n = 2$).
 
-Now let $I_1,\dots,I_k \subset S$ be proper height-$n$ monomial ideals with $n, k \ge 2$. Applying Theorem~\ref{thm:huneke-monomial}(a) to $I := I_1$ and $J := I_2 \cdots I_k$ (both proper height-$n$ monomial ideals) gives $\type(S/I_1 \cdots I_k) \ge n$. On the other hand, repeatedly projecting out $x_n, x_{n-1}, \dots, x_3$ and applying Theorem~\ref{thm:2d-newton}(a) in $K[x_1, x_2]$ gives \[ \type(S/I_1 \cdots I_k) \ge \type\bigl(K[x_1, x_2]/\pi_{\{1,2\}}(I_1) \cdots \pi_{\{1,2\}}(I_k)\bigr) \ge k. \] Combining both gives $\type(S/I_1 \cdots I_k) \ge \max(n, k)$.
+(b) Let $\mathfrak{p}$ be a common minimal prime of $I$ and $J$ of height $h \ge 1$. Since $I$ and $J$ are monomial ideals, $\mathfrak{p} = (x_i : i \in A)$ for an $h$-element subset $A \subseteq [n]$, and $\mathfrak{p}$ is also a minimal prime of $IJ$ (since $\sqrt{IJ} = \sqrt{I} \cap \sqrt{J}$). Let $S_A := K[x_i : i \in A]$ with maximal ideal $\mathfrak{p}_A := (x_i : i \in A)$, and let $\psi_A : S \to S_A$ be the $K$-algebra homomorphism sending $x_i \mapsto x_i$ for $i \in A$ and $x_j \mapsto 1$ for $j \notin A$. Put $I' := \psi_A(I)$ and $J' := \psi_A(J)$. Then $I'$ is proper (since $I \subseteq \mathfrak{p}$), and for each $i \in A$, minimality of $\mathfrak{p}$ over $I$ gives a generator $x^u \in G(I)$ supported in $\{i\} \cup ([n] \setminus A)$ (else $I \subseteq (x_m : m \in A \setminus \{i\}) \subsetneq \mathfrak{p}$), so $\psi_A(x^u) = x_i^{u_i} \in I'$ with $u_i \ge 1$. Thus $\height(I') = h$, and identically $\height(J') = h$. Clearly $\psi_A(IJ) = I'J'$.
 
-(b) Let $\mathfrak{p}$ be a common minimal prime of $I$ and $J$ of height $h \ge 1$. Since $I$ and $J$ are monomial ideals, $\mathfrak{p} = (x_{i_1},\dots,x_{i_h})$ for some $h$-element subset $A = \{i_1,\dots,i_h\} \subseteq [n]$. Note that $\mathfrak{p}$ is also a minimal prime of $IJ$ (since $\sqrt{IJ} = \sqrt{I} \cap \sqrt{J}$). Let $S_A := K[x_i : i \in A]$, and let $\psi_A : S \to S_A$ be the $K$-algebra homomorphism setting $x_j \mapsto 1$ for all $j \notin A$ (and fixing $x_i$ for $i \in A$). Set $I' := \psi_A(I)$ and $J' := \psi_A(J)$.
-\begin{itemize}
-  \item Since $I \subseteq \mathfrak{p}$, every monomial generator of $I$ is divisible by some $x_i$ ($i \in A$), so $I'$ is a proper monomial ideal of $S_A$.
-  \item Since $\mathfrak{p}$ is minimal over $I$, for each $i \in A$ there exists a monomial generator $u \in G(I)$ supported in $\{i\} \cup ([n] \setminus A)$ (otherwise every generator of $I$ would belong to the smaller prime ideal $(x_k : k \in A \setminus \{i\})$, contradicting minimality of $\mathfrak{p}$). Applying $\psi_A$ yields a pure power $x_i^{a_i} \in I'$ with $a_i \ge 1$. Thus $\height(I') = h$, and identically $\height(J') = h$.
-\end{itemize}
-Clearly $\psi_A(IJ) = I'J'$. Let $IJ = \bigcap_{t=1}^r Q_t$ be any irredundant irreducible monomial decomposition of $IJ$ in $S$. Since each $Q_t$ is generated by pure powers of variables, we have $\psi_A(Q_t) = S_A$ if $Q_t$ involves any variable $x_j$ with $j \notin A$, whereas $\psi_A(Q_t)$ is an irreducible $\mathfrak{p}_A$-primary ideal of $S_A$ if $\sqrt{Q_t} = \mathfrak{p}$. Moreover, because $S_\mathfrak{p}$ is obtained from $S$ by inverting $\{x_j : j \notin A\}$, the map $\psi_A$ preserves intersections of monomial ideals: for any monomial $x^u \in S_A$, we have $x^u \in I'J'$ iff $x^u \cdot \prod_{j \notin A} x_j^N \in IJ$ for sufficiently large $N$, iff $x^u \cdot \prod_{j \notin A} x_j^N \in Q_t$ for all $t$, iff $x^u \in \psi_A(Q_t)$ for all $t$ with $\sqrt{Q_t} = \mathfrak{p}$. (Indeed, if $Q_t$ contains some $x_j^{c_j}$ with $j \notin A$, then $x^u \cdot \prod_{j \notin A} x_j^N \in Q_t$ automatically for $N \ge c_j$.) Hence $I'J' = \bigcap_{\sqrt{Q_t} = \mathfrak{p}} \psi_A(Q_t)$ is an irreducible decomposition of $I'J'$ in $S_A$. By Theorem~\ref{thm:huneke-monomial}(a) applied to $I', J' \subset S_A$, the number of $\mathfrak{p}$-primary components in $\bigcap_{t=1}^r Q_t$ is at least $\type(S_A/I'J') \ge h$.
+Let $IJ = \bigcap_{t=1}^r Q_t$ be any irredundant irreducible monomial decomposition of $IJ$ in $S$. Each $Q_t$ is generated by pure powers of variables in some subset $B_t \subseteq [n]$ ($\sqrt{Q_t} = (x_i : i \in B_t)$). Note that $B_t \not\subseteq A$ implies $B_t \cap ([n] \setminus A) \ne \emptyset$, so $\psi_A(Q_t) = S_A$. On the other hand, since $IJ \subseteq Q_t$, we have $\mathfrak{p} \subseteq \sqrt{Q_t}$ whenever $B_t \subseteq A$; by minimality of $\mathfrak{p}$ over $IJ$, $B_t \subseteq A$ forces $B_t = A$, i.e., $\sqrt{Q_t} = \mathfrak{p}$, in which case $\psi_A(Q_t)$ is an irreducible $\mathfrak{p}_A$-primary ideal of $S_A$. For any monomial $x^u \in S_A$ and sufficiently large $N \in \ZZ_{\ge 1}$ (exceeding all exponents of variables outside $A$ appearing in $Q_1,\dots,Q_r$), putting $m_N := \prod_{j \notin A} x_j^N$:
+\[
+  x^u \in I'J' \iff x^u m_N \in IJ \iff \forall t \in [r],\; x^u m_N \in Q_t \iff \forall t \text{ with } \sqrt{Q_t} = \mathfrak{p},\; x^u \in \psi_A(Q_t).
+\]
+(Indeed, if $B_t \not\subseteq A$ then $x^u m_N \in Q_t$ holds automatically by choice of $N$; if $B_t = A$ then $m_N$ involves no variable of $Q_t$, so $x^u m_N \in Q_t \iff x^u \in \psi_A(Q_t)$.) Thus $I'J' = \bigcap_{\sqrt{Q_t} = \mathfrak{p}} \psi_A(Q_t)$ is an irreducible monomial decomposition of $I'J'$ in $S_A$. By Theorem~\ref{thm:huneke-monomial}(a), the number of $\mathfrak{p}$-primary components is at least $\type(S_A/I'J') \ge h$.
 
-Finally, if $S/IJ$ is Cohen-Macaulay of codimension $h$, then its minimal graded free $S$-resolution $0 \to F_h \to \dots \to F_0 \to S/IJ \to 0$ has length $\pd_S(S/IJ) = h$ and $\operatorname{rank}(F_h) = \type(S/IJ)$. Localizing at $\mathfrak{p}$ produces a free $S_\mathfrak{p}$-resolution of $S_\mathfrak{p}/I_\mathfrak{p} J_\mathfrak{p}$ of length $h$. Since $S_\mathfrak{p}/I_\mathfrak{p} J_\mathfrak{p}$ is Artinian of codimension $h$ over the regular local ring $S_\mathfrak{p}$, its minimal free resolution is a direct summand of the localized resolution, whence $\type(S/IJ) = \operatorname{rank}(F_h) \ge \type(S_\mathfrak{p}/I_\mathfrak{p} J_\mathfrak{p}) = \type(S_A/I'J') \ge h$.
+Finally, assume $S/IJ$ is Cohen-Macaulay of codimension $h$. By the Auslander-Buchsbaum formula (see~\cite[Tag~090U]{Stacks}), $\pd_S(S/IJ) = h$, and a minimal graded free $S$-resolution $0 \to F_h \to \dots \to F_0 \to S/IJ \to 0$ has $\operatorname{rank}(F_h) = \type(S/IJ)$. Localizing at $\mathfrak{p}$ yields a free $S_{\mathfrak{p}}$-resolution of $S_{\mathfrak{p}}/I_{\mathfrak{p}} J_{\mathfrak{p}}$ of length $h$. Set $F := K(x_j : j \notin A)$. Because inverting all polynomials outside $\mathfrak{p}$ first inverts all nonzero polynomials in $K[x_j : j \notin A]$ and then localizes at $\mathfrak{p}_A F[x_i : i \in A]$, we have a canonical isomorphism
+\[
+  S_{\mathfrak{p}} \cong F[x_i : i \in A]_{\mathfrak{p}_A F[x_i : i \in A]},
+\]
+under which $I_{\mathfrak{p}} J_{\mathfrak{p}}$ is the extension of $I'J' \subset S_A$ along the flat map $S_A \to F[x_i : i \in A]_{\mathfrak{p}_A F[x_i : i \in A]}$. Hence $S_{\mathfrak{p}}/I_{\mathfrak{p}} J_{\mathfrak{p}} \cong (S_A/I'J') \otimes_K F$ is Artinian of codimension $h$ over the regular local ring $S_{\mathfrak{p}}$, with residue field $F$, and its socle is $\Soc(S_A/I'J') \otimes_K F$. Therefore $\type(S_{\mathfrak{p}}/I_{\mathfrak{p}} J_{\mathfrak{p}}) = \dim_F (\Soc(S_A/I'J') \otimes_K F) = \dim_K \Soc(S_A/I'J') = \type(S_A/I'J')$. Because the minimal free $S_{\mathfrak{p}}$-resolution of $S_{\mathfrak{p}}/I_{\mathfrak{p}} J_{\mathfrak{p}}$ is a direct summand of the localized resolution $F_\bullet \otimes_S S_{\mathfrak{p}}$, comparing ranks in homological degree $h$ gives
+\[
+  \type(S/IJ) = \operatorname{rank}(F_h) \ge \type(S_{\mathfrak{p}}/I_{\mathfrak{p}} J_{\mathfrak{p}}) = \type(S_A/I'J') \ge h. \qedhere
+\]
 \end{proof}
 
 \section{Quantitative Comparison and Benchmark Summary}\label{sec:tables}
 
-Table~\ref{tab:bounds} compares our generator bound (Theorem~\ref{thm:mu-all}) and type bound (Theorem~\ref{thm:lift-loc}(a)) against the baseline bounds $n + \binom{n}{2}$ and $\min(n,3)$ of~\cite{HMSZ2019} as well as the values $\binom{n+k-1}{k}$ and $\binom{n+k-2}{k-1}$ attained by powers of the maximal ideal $\mathfrak{m}^k$.
+Table~\ref{tab:bounds} compares our generator bound (Theorem~\ref{thm:mu-all}) and type bound (Theorem~\ref{thm:lift-loc}(a)) against the uniform two-factor baseline expressions $n + \binom{n}{2}$ and $\min(n,3)$ from~\cite[Proposition~5.3 and Theorem~5.1]{HMSZ2019}, together with the maximal-ideal-power values $\binom{n+k-1}{k}$ and $\binom{n+k-2}{k-1}$. (Note that for $k \ge 3$ and $n = 2$, grouping the last $k-1$ factors yields a second factor with $\ge 3$ generators, so~\cite[Theorem~5.1]{HMSZ2019} already gives $\type \ge 3$ in that grouped sense; Table~\ref{tab:bounds} lists the ungrouped baseline $\min(n,3)$ uniformly.)
 
 \begin{table}[htbp]
 \centering
-\caption{Comparison of lower bounds on $\mu(I_1 \cdots I_k)$ and $\type(S/I_1 \cdots I_k)$ across $(n,k)$. Column ``HMSZ'' lists the $k=2$ bounds of~\cite{HMSZ2019} ($\mu \ge n+\binom{n}{2}$, $\type \ge 3$ for $n \ge 3$ and $2$ for $n = 2$). Column ``Exact'' indicates whether Theorem~\ref{thm:mu-all} matches $\binom{n+k-1}{k}$.}\label{tab:bounds}
+\caption{Lower bounds on $\mu(I_1 \cdots I_k)$ and $\type(S/I_1 \cdots I_k)$ for proper height-$n$ monomial ideals across $(n,k)$. Column ``Exact'' indicates whether Theorem~\ref{thm:mu-all} matches $\binom{n+k-1}{k}$.}\label{tab:bounds}
 \small
 \begin{tabular}{@{}rrrrrrrrr@{}}
 \toprule
@@ -368,41 +361,41 @@ $n$ & $k$ & HMSZ $\mu$ & Thm.~\ref{thm:mu-all} & $\binom{n+k-1}{k}$ & Exact & HM
     2 & 3 & 3 & 4 & 4 & yes & 2 & 3 & 3 \\
     2 & 4 & 3 & 5 & 5 & yes & 2 & 4 & 4 \\
     3 & 2 & 6 & 6 & 6 & yes & 3 & 3 & 3 \\
-    3 & 3 & 6 & 10 & 10 & yes & 3 & 3 & 6 \\
-    3 & 4 & 6 & 13 & 15 & no & 3 & 4 & 10 \\
+    3 & 3 & 6 & 10 & 10 & yes & 3 & 4 & 6 \\
+    3 & 4 & 6 & 15 & 15 & yes & 3 & 5 & 10 \\
     4 & 2 & 10 & 10 & 10 & yes & 3 & 4 & 4 \\
-    4 & 3 & 10 & 20 & 20 & yes & 3 & 4 & 10 \\
-    4 & 4 & 10 & 27 & 35 & no & 3 & 4 & 20 \\
+    4 & 3 & 10 & 20 & 20 & yes & 3 & 5 & 10 \\
+    4 & 4 & 10 & 35 & 35 & yes & 3 & 5 & 20 \\
     5 & 2 & 15 & 15 & 15 & yes & 3 & 5 & 5 \\
-    5 & 3 & 15 & 35 & 35 & yes & 3 & 5 & 15 \\
-    5 & 4 & 15 & 50 & 70 & no & 3 & 5 & 35 \\
+    5 & 3 & 15 & 35 & 35 & yes & 3 & 6 & 15 \\
+    5 & 4 & 15 & 70 & 70 & yes & 3 & 6 & 35 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:benchmarks} reports exact integer computations across thirteen benchmark instances $B1$ through $B13$, covering equality and strict inequality cases of Theorems~\ref{thm:huneke-monomial} through~\ref{thm:lift-loc}, skewed two-dimensional products, same-slope unequal pairs, on-segment mixed generators, cyclic and generic three- and four-dimensional products, and mixed-generator ideals.
+Table~\ref{tab:benchmarks} reports exact integer values on thirteen benchmark instances $B1$ through $B13$ (explicitly defined in Table~\ref{tab:bdefs} of Appendix~\ref{app:verification}, which also defines the height-$3$ shared-minimal-prime benchmark $B14$ for Theorem~\ref{thm:lift-loc}(b)).
 
 \begin{table}[htbp]
 \centering
-\caption{Exact integer benchmark instances verified by \texttt{verify/verify\_zero\_float.py}. Column ``full'' gives $|G_{[n]}(I_1 \cdots I_k)|$ (Theorem~\ref{thm:full-supp} guarantees $\ge 1$ whenever $k \ge n$).}\label{tab:benchmarks}
+\caption{Exact integer benchmark instances verified by \texttt{verify/verify\_zero\_float.py}. Column ``full'' gives $|G_{[n]}(I_1 \cdots I_k)|$ (Theorem~\ref{thm:full-supp} gives $\ge 1$ for $k = n$ and $\ge n$ for $k > n$).}\label{tab:benchmarks}
 \small
 \begin{tabular}{@{}lrrlrrrrr@{}}
 \toprule
 ID & $n$ & $k$ & Family & $\mu$ & Thm.~\ref{thm:mu-all} & type & Thm.~\ref{thm:lift-loc} & full \\
 \midrule
-    B1 & 2 & 2 & $\mathfrak{m}^2$ & 3 & 3 & 2 & 2 & 1 \\
-    B2 & 2 & 3 & skewed 2D & 4 & 4 & 3 & 3 & 2 \\
+    B1 & 2 & 2 & maximal square & 3 & 3 & 2 & 2 & 1 \\
+    B2 & 2 & 3 & skewed 2D triple & 4 & 4 & 3 & 3 & 2 \\
     B3 & 2 & 2 & same-slope unequal & 4 & 3 & 3 & 2 & 2 \\
     B4 & 2 & 2 & on-segment mixed & 4 & 3 & 3 & 2 & 2 \\
-    B5 & 3 & 2 & CI eq (1,1,2)*(1,2,1) & 6 & 6 & 3 & 3 & 0 \\
-    B6 & 3 & 2 & CI gt (1,2,3)*(2,3,4) & 9 & 6 & 4 & 3 & 0 \\
-    B7 & 3 & 3 & cyclic (1,1,5) & 10 & 10 & 6 & 3 & 1 \\
-    B8 & 3 & 3 & cyclic (1,2,4) & 13 & 10 & 9 & 3 & 1 \\
-    B9 & 3 & 3 & generic (2,3,5),(3,7,2),(5,2,3) & 13 & 10 & 9 & 3 & 1 \\
-    B10 & 3 & 3 & mixed $(x^2,y^2,z^2,xy/xz/yz)$ & 28 & 10 & 21 & 3 & 10 \\
-    B11 & 4 & 2 & CI eq (1,1,2,2)*(1,1,1,2) & 10 & 10 & 4 & 4 & 0 \\
-    B12 & 4 & 3 & CI cyclic (1,1,1,3) & 20 & 20 & 10 & 4 & 0 \\
-    B13 & 4 & 4 & CI cyclic (1,1,1,2) & 35 & 27 & 20 & 4 & 1 \\
+    B5 & 3 & 2 & CI eq (1,1,2),(1,2,1) & 6 & 6 & 3 & 3 & 0 \\
+    B6 & 3 & 2 & CI gt (1,2,3),(2,3,4) & 9 & 6 & 4 & 3 & 0 \\
+    B7 & 3 & 3 & cyclic (1,1,5) & 10 & 10 & 6 & 4 & 1 \\
+    B8 & 3 & 3 & cyclic (1,2,4) & 13 & 10 & 9 & 4 & 1 \\
+    B9 & 3 & 3 & generic (2,3,5) perm & 13 & 10 & 9 & 4 & 1 \\
+    B10 & 3 & 3 & mixed xy, xz, yz & 28 & 10 & 21 & 4 & 10 \\
+    B11 & 4 & 2 & CI eq (1,1,2,2),(1,1,1,2) & 10 & 10 & 4 & 4 & 0 \\
+    B12 & 4 & 3 & CI cyclic (1,1,1,3) & 20 & 20 & 10 & 5 & 0 \\
+    B13 & 4 & 4 & CI cyclic (2,1,1,1) & 35 & 35 & 20 & 5 & 1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -410,27 +403,54 @@ ID & $n$ & $k$ & Family & $\mu$ & Thm.~\ref{thm:mu-all} & type & Thm.~\ref{thm:l
 \appendix
 \section{Verification Architecture and Exact Scope}\label{app:verification}
 
-We separate the verification layers explicitly so that the precise scope of each certificate is transparent:
+We separate the analytical proofs from all auxiliary computational artifacts, which are archived in the companion repository \url{https://github.com/lluiseriksson/monomial-product-cm-type}:
 
 \begin{enumerate}
-  \item \textbf{Analytical proofs (Sections~\ref{sec:prelim} through~\ref{sec:lift}):} All main results (Theorems~\ref{thm:huneke-monomial} through~\ref{thm:lift-loc}), Lemma~\ref{lem:socle-irred}, and Lemma~\ref{lem:pos-normal-min} are proved completely analytically by hand, independent of any computer calculation.
-  \item \textbf{Exact zero-float Python verification} (\texttt{verify/\allowbreak verify\_zero\_float.py}): Strictly integer and exact \texttt{Fraction} arithmetic, verified by \texttt{verify/\allowbreak ast\_audit.py} with AST counts (float literals, float/complex calls, float imports) equal to $(0,0,0)$. Checks:
+  \item \textbf{Analytical proofs (Sections~\ref{sec:prelim} through~\ref{sec:lift}):} All main results (Theorems~\ref{thm:huneke-monomial} through~\ref{thm:lift-loc}), Lemma~\ref{lem:socle-irred}, and Lemma~\ref{lem:pos-normal-min} are proved analytically using standard facts from monomial primary decomposition, Koszul homology, Auslander-Buchsbaum, convex separation, and Hall's marriage theorem, independently of any computation.
+  \item \textbf{Exact zero-float Python verification} (\texttt{verify/verify\_zero\_float.py}): Uses integer and exact \texttt{Fraction} arithmetic, checked by \texttt{verify/ast\_audit.py} with AST counts (float literals, float/complex calls, float imports, bare \texttt{/} divisions) equal to $(0,0,0,0)$. It checks:
   \begin{itemize}
-    \item All $839$ unordered complete-intersection pairs $(I(a), I(b))$ for $(n, \text{hi}) \in \{(2,5), (3,3), (4,2)\}$ ($325$, $378$, and $136$ pairs, respectively), with $0$ mismatches against Theorem~\ref{thm:ci-eq} and minimum type equal to $n$ in each case.
-    \item All $171$ unordered pairs from the $18$ proper $\mathfrak{m}$-primary monomial ideals in $K[x_1,x_2,x_3]$ that contain $(x_1^2,x_2^2,x_3^2)$ (finding $\min \type = 3$, $\min \mu = 6$, and $26$ pairs achieving $\type = 3$).
-    \item All $165$ unordered triples from $9$ representative $\mathfrak{m}$-primary ideals in $K[x_1,x_2,x_3]$ ($\min \mu = 10$, $\min |G_{[3]}| = 1$).
-    \item Exhaustive Newton-polygon edge checks in $K[x,y]$ across all $19$ ideals with $a,b \le 3$: $190$ pairs ($k=2$) and $1330$ triples ($k=3$), with $0$ violations of Theorem~\ref{thm:2d-newton}(a) and~(b).
-    \item Exact box equality $L = \bigcap_{w \in \mathcal{C}(L)} Q_{w+\mathbf{1}}$ for every benchmark $B1$ through $B13$ with box volume $\le 15000$, plus exact rational dual weight witnesses for $B7, B8, B9, B10, B13$.
-    \item Exact binomial identity $\sum_{d=1}^{\min(n,k)} \binom{n}{d}\binom{k-1}{d-1} = \binom{n+k-1}{k}$ for all $1 \le n, k \le 12$.
+    \item All $839$ unordered complete-intersection pairs $(I(a), I(b))$ for $(n, \text{hi}) \in \{(2,5), (3,3), (4,2)\}$ ($325$, $378$, and $136$ pairs, respectively), with $0$ mismatches against Theorem~\ref{thm:ci-eq}.
+    \item All $190$ unordered pairs from all $19$ proper $\mathfrak{m}$-primary monomial ideals in $K[x_1,x_2,x_3]$ containing $(x_1^2,x_2^2,x_3^2)$ (including $(x_1 x_2 x_3)$): $\min \type = 3$, $\min \mu = 6$, $26$ pairs achieving $\type = 3$, and $0$ mismatches against Theorem~\ref{thm:ci-eq}.
+    \item All $1330$ unordered triples from the same $19$-ideal family: $\min \mu = 10$, $\min \type = 6$, and $\min |G_{[3]}| = 1$.
+    \item Exhaustive Newton-polygon and equality checks in $K[x,y]$ across all $19$ proper ideals with $a,b \le 3$: $190$ pairs ($k=2$, $36$ equalities) and $1330$ triples ($k=3$, $100$ equalities), with $0$ violations of Theorem~\ref{thm:2d-newton}(a) through~(c).
+    \item Exact box equality $L = \bigcap_{w \in \mathcal{C}(L)} Q_{w+\mathbf{1}}$ for every benchmark in Table~\ref{tab:benchmarks} with box volume $\le 15000$, exact all-ones rational dual witnesses for $B7, B8, B9, B10, B13$, the shared-minimal-prime benchmark $B14$ ($3$ $\mathfrak{p}$-primary components, matching $h = 3$), and the $(n,k)=(3,4)$ example with $\mu = 15$ and $|G_{[3]}| \ge 3$.
   \end{itemize}
-  \item \textbf{High-precision \texttt{mpmath} check (\texttt{verify/hp\_check.py}, 50 decimal digits):} Verifies the log-tropical functional $\Phi(y)$, its coercivity upper bound on $H$, local optimality under $\pm 10^{-6}$ coordinate perturbations, and exact KKT balance residual $\max_i |\sum_r p_{r,i} - k/d|$ across six test families (Table~\ref{tab:hp}).
-  \item \textbf{Test suite (\texttt{tests/test\_monomial\_products.py}):} Seven \texttt{pytest} tests passing under \texttt{-W error}.
-  \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization (\texttt{lean/MonomialProductCMType.lean}):} Built with \texttt{autoImplicit = false} and \texttt{warningAsError = true}, zero \texttt{Mathlib} imports, zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and re-checked by \texttt{leanchecker} in fresh mode. All 30 audited declarations and their exact axiom dependencies are listed in Table~\ref{tab:lean}. Importantly, the Lean file formalizes the universal all-$n$ combinatorial/algebraic proofs of Theorems~\ref{thm:huneke-monomial}, \ref{thm:ci-eq}, and~\ref{thm:lift-loc}(a), the weighted-minimum minimality and positive-support sum lemmas underlying Theorem~\ref{thm:full-supp}, the cleared-denominator binomial identities for $k = 2, 3$ in Theorem~\ref{thm:mu-all}, the 2D separation lemmas in Theorem~\ref{thm:2d-newton}, and 10 kernel-checked finite certificates. It does \emph{not} formalize the real-analysis compactness, directional-derivative, hyperplane-separation, or Hall's-theorem steps of Theorem~\ref{thm:full-supp}, nor the Minkowski-sum hull construction of Theorem~\ref{thm:2d-newton}; those are proved analytically in Sections~\ref{sec:2d-newton} and~\ref{sec:full-supp}.
+  \item \textbf{High-precision \texttt{mpmath} consistency checks} (\texttt{verify/hp\_check.py}, 50 decimal digits): Reports numerical evaluations of $\Phi(y^*)$, coercivity test values $\Phi(y_{\mathrm{far}})$, finite $\pm 10^{-6}$ coordinate perturbation checks, and KKT balance residuals on six test families (Table~\ref{tab:hp}). These are numerical consistency checks only: balance is necessary but not sufficient for maximality (e.g., for $I_1 = I_2 = (x^3, xy, y^3)$, $y = (0,0)$ is balanced yet yields a strict local minimum $\Phi(t,-t) = 2\log(2\cosh t)$).
+  \item \textbf{Test suite} (\texttt{tests/test\_monomial\_products.py}): Seven \texttt{pytest} tests run under \texttt{-W error}.
+  \item \textbf{Auxiliary Lean~4.36.0 formalization} (\texttt{lean/MonomialProductCMType.lean}): Pure-\texttt{Init} formalization of 33 declarations (23 universal combinatorial/algebraic lemmas and 10 kernel-checked finite certificates), built with \texttt{autoImplicit = false} and \texttt{warningAsError = true}, audited via \texttt{lean/AuditAxioms.lean} (Table~\ref{tab:lean}), and re-checked via \texttt{leanchecker} in fresh mode. Importantly, this formalization verifies the combinatorial/algebraic implications on exponent-vector predicates and finite lists; the ring-theoretic bridges connecting monomial ideals to exponent downsets, socle dimension to $\Tor_n^S(K, S/L)$, the real-analysis compactness/separation/Hall steps of Theorem~\ref{thm:full-supp}, and the Minkowski-sum hull construction of Theorem~\ref{thm:2d-newton} are proved analytically in Sections~\ref{sec:prelim} through~\ref{sec:lift} rather than in Lean.
 \end{enumerate}
+
+\small\begin{longtable}{@{}ll@{}}
+\caption{Explicit generator lists for benchmark instances $B1$ through $B14$ (in $B14$, $I' = (x_1, x_2, x_3^2)$ and $J' = (x_1, x_2^2, x_3)$ yield $3$ $\mathfrak{p}$-primary components).}\label{tab:bdefs}\\
+\toprule
+ID & Explicit factor ideals \\
+\midrule
+\endfirsthead
+\toprule
+ID & Explicit factor ideals \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+    B1 & $(x_1, x_2),\; (x_1, x_2)$ \\
+    B2 & $(x_1, x_2^{10}),\; (x_1^{9}, x_2^{4}),\; (x_1^{11}, x_2)$ \\
+    B3 & $(x_1^{2}, x_2^{4}),\; (x_1^{3}, x_2^{6})$ \\
+    B4 & $(x_1^{2}, x_2^{2}, x_1x_2),\; (x_1, x_2^{2})$ \\
+    B5 & $(x_1, x_2, x_3^{2}),\; (x_1, x_2^{2}, x_3)$ \\
+    B6 & $(x_1, x_2^{2}, x_3^{3}),\; (x_1^{2}, x_2^{3}, x_3^{4})$ \\
+    B7 & $(x_1, x_2, x_3^{5}),\; (x_1, x_2^{5}, x_3),\; (x_1^{5}, x_2, x_3)$ \\
+    B8 & $(x_1, x_2^{2}, x_3^{4}),\; (x_1^{2}, x_2^{4}, x_3),\; (x_1^{4}, x_2, x_3^{2})$ \\
+    B9 & $(x_1^{2}, x_2^{3}, x_3^{5}),\; (x_1^{3}, x_2^{7}, x_3^{2}),\; (x_1^{5}, x_2^{2}, x_3^{3})$ \\
+    B10 & $(x_1^{2}, x_2^{2}, x_3^{2}, x_1x_2),\; (x_1^{2}, x_2^{2}, x_3^{2}, x_1x_3),\; (x_1^{2}, x_2^{2}, x_3^{2}, x_2x_3)$ \\
+    B11 & $(x_1, x_2, x_3^{2}, x_4^{2}),\; (x_1, x_2, x_3, x_4^{2})$ \\
+    B12 & $(x_1, x_2, x_3, x_4^{3}),\; (x_1, x_2, x_3^{3}, x_4),\; (x_1^{3}, x_2, x_3, x_4)$ \\
+    B13 & $(x_1^{2}, x_2, x_3, x_4),\; (x_1, x_2^{2}, x_3, x_4),\; (x_1, x_2, x_3^{2}, x_4),\; (x_1, x_2, x_3, x_4^{2})$ \\
+    B14 & $(x_1, x_2, x_3^{2}x_4),\; (x_1, x_2^{2}x_4, x_3)$ ($\mathfrak{p}=(x_1,x_2,x_3)$, $h=3$) \\
+\end{longtable}\normalsize
 
 \begin{table}[htbp]
 \centering
-\caption{50-digit \texttt{mpmath} checks of the log-tropical KKT theorem (Theorem~\ref{thm:full-supp}). All residuals vanish to working precision.}\label{tab:hp}
+\caption{50-digit \texttt{mpmath} numerical consistency checks of the log-tropical KKT balance (Theorem~\ref{thm:full-supp}). Residuals vanish to working precision.}\label{tab:hp}
 \small
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
@@ -447,7 +467,7 @@ Family & $d$ & $k$ & $\Phi(y^*)$ & Max KKT residual & $\Phi(y_{\mathrm{far}})$ \
 \end{table}
 
 \small\begin{longtable}{@{}ll@{}}
-\caption{Exact axiom audit of all 30 Lean~4.36.0 declarations in \texttt{MonomialProductCMType.lean} (pure \texttt{Init}, fresh \texttt{leanchecker}).}\label{tab:lean}\\
+\caption{Exact axiom audit of all 33 Lean~4.36.0 declarations in \texttt{lean/MonomialProductCMType.lean} (pure \texttt{Init}, fresh \texttt{leanchecker}).}\label{tab:lean}\\
 \toprule
 Declaration & Axioms \\
 \midrule
@@ -488,6 +508,9 @@ Declaration & Axioms \\
     \texttt{cert\_B3\_same\_slope\_unequal} & \texttt{none} \\
     \texttt{cert\_B4\_on\_segment\_mixed} & \texttt{none} \\
     \texttt{cert\_B11\_ci\_eq\_n4} & \texttt{none} \\
+    \texttt{mixed\_gen\_in\_all\_comp} & \texttt{propext, Classical.choice, Quot.sound} \\
+    \texttt{proj\_comparable\_three} & \texttt{propext, Classical.choice, Quot.sound} \\
+    \texttt{binom\_k4\_identity} & \texttt{propext, Quot.sound} \\
 \end{longtable}\normalsize
 
 \begin{thebibliography}{9}
@@ -495,18 +518,36 @@ Declaration & Axioms \\
 \bibitem{Huneke2007}
 C.~Huneke,
 \emph{Ideals defining Gorenstein rings are (almost) never products},
-Proc.\ Amer.\ Math.\ Soc.\ \textbf{135} (2007), no.~7, 2003-2005.
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{135} (2007), no.~7, 2003-2005,
+doi:10.1090/S0002-9939-07-08758-8.
 
 \bibitem{HMSZ2019}
 J.~Herzog, M.~Mohammadi Saem, and N.~Zamani,
-\emph{On the number of generators of powers of an ideal},
-Int.\ J.\ Algebra Comput.\ \textbf{29} (2019), no.~5, 827-847
-(preprint: arXiv:1707.07302, 2017).
+\emph{The number of generators of the powers of an ideal},
+Int.\ J.\ Algebra Comput.\ \textbf{29} (2019), no.~5, 827-847,
+doi:10.1142/S0218196719500309
+(preprint: \emph{On the number of generators of powers of an ideal}, arXiv:1707.07302v3, 2017).
 
 \bibitem{HH2011}
 J.~Herzog and T.~Hibi,
 \emph{Monomial Ideals},
-Graduate Texts in Mathematics \textbf{260}, Springer, 2011.
+Graduate Texts in Mathematics \textbf{260}, Springer, 2011,
+doi:10.1007/978-0-85729-106-6.
+
+\bibitem{BH1998}
+W.~Bruns and J.~Herzog,
+\emph{Cohen-Macaulay Rings}, revised ed.,
+Cambridge Studies in Advanced Mathematics \textbf{39}, Cambridge University Press, 1998.
+
+\bibitem{Asgharzadeh2019}
+M.~Asgharzadeh,
+\emph{On the initial Betti numbers},
+arXiv:1912.10864, 2019.
+
+\bibitem{Stacks}
+The Stacks Project Authors,
+\emph{The Stacks Project},
+\url{https://stacks.math.columbia.edu} (Tags 062D and 090U).
 
 \end{thebibliography}
 

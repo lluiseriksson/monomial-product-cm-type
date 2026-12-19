@@ -1,5 +1,5 @@
 {
-  "schema": "gem200_zero_float_v1",
+  "schema": "gem200_zero_float_v2",
   "ci_exhaustive_summary": [
     {
       "n": 2,
@@ -33,15 +33,16 @@
     }
   ],
   "n3_all_m_primary_box2": {
-    "ideals_count": 18,
-    "unordered_pairs_checked": 171,
+    "ideals_count": 19,
+    "unordered_pairs_checked": 190,
     "eq_type_3_count": 26,
     "min_type": 3,
-    "min_mu": 6
+    "min_mu": 6,
+    "thm12_mismatches": 0
   },
-  "n3_rep_triples": {
-    "ideals_count": 9,
-    "unordered_triples_checked": 165,
+  "n3_box2_triples": {
+    "ideals_count": 19,
+    "unordered_triples_checked": 1330,
     "min_mu": 10,
     "min_type": 6,
     "min_full_supp": 1
@@ -53,7 +54,8 @@
       "multisets_checked": 190,
       "min_gap_above_newton": 0,
       "eq_mu_k_plus_1": 36,
-      "necessary_cond_violations": 0
+      "necessary_cond_violations": 0,
+      "iff_mismatches": 0
     },
     {
       "k": 3,
@@ -61,7 +63,8 @@
       "multisets_checked": 1330,
       "min_gap_above_newton": 0,
       "eq_mu_k_plus_1": 100,
-      "necessary_cond_violations": 0
+      "necessary_cond_violations": 0,
+      "iff_mismatches": 0
     }
   ],
   "bound_table": [
@@ -128,29 +131,29 @@
       "binom_mu": 10,
       "exact_match": true,
       "hmsz_type": 3,
-      "thm16_type": 3,
+      "thm16_type": 4,
       "binom_type": 6
     },
     {
       "n": 3,
       "k": 4,
       "hmsz_mu": 6,
-      "thm15_mu": 13,
+      "thm15_mu": 15,
       "binom_mu": 15,
-      "exact_match": false,
+      "exact_match": true,
       "hmsz_type": 3,
-      "thm16_type": 4,
+      "thm16_type": 5,
       "binom_type": 10
     },
     {
       "n": 3,
       "k": 5,
       "hmsz_mu": 6,
-      "thm15_mu": 16,
+      "thm15_mu": 18,
       "binom_mu": 21,
       "exact_match": false,
       "hmsz_type": 3,
-      "thm16_type": 5,
+      "thm16_type": 6,
       "binom_type": 15
     },
     {
@@ -172,29 +175,29 @@
       "binom_mu": 20,
       "exact_match": true,
       "hmsz_type": 3,
-      "thm16_type": 4,
+      "thm16_type": 5,
       "binom_type": 10
     },
     {
       "n": 4,
       "k": 4,
       "hmsz_mu": 10,
-      "thm15_mu": 27,
+      "thm15_mu": 35,
       "binom_mu": 35,
-      "exact_match": false,
+      "exact_match": true,
       "hmsz_type": 3,
-      "thm16_type": 4,
+      "thm16_type": 5,
       "binom_type": 20
     },
     {
       "n": 4,
       "k": 5,
       "hmsz_mu": 10,
-      "thm15_mu": 33,
+      "thm15_mu": 44,
       "binom_mu": 56,
       "exact_match": false,
       "hmsz_type": 3,
-      "thm16_type": 5,
+      "thm16_type": 6,
       "binom_type": 35
     },
     {
@@ -216,29 +219,29 @@
       "binom_mu": 35,
       "exact_match": true,
       "hmsz_type": 3,
-      "thm16_type": 5,
+      "thm16_type": 6,
       "binom_type": 15
     },
     {
       "n": 5,
       "k": 4,
       "hmsz_mu": 15,
-      "thm15_mu": 50,
+      "thm15_mu": 70,
       "binom_mu": 70,
-      "exact_match": false,
+      "exact_match": true,
       "hmsz_type": 3,
-      "thm16_type": 5,
+      "thm16_type": 6,
       "binom_type": 35
     },
     {
       "n": 5,
       "k": 5,
       "hmsz_mu": 15,
-      "thm15_mu": 61,
+      "thm15_mu": 96,
       "binom_mu": 126,
       "exact_match": false,
       "hmsz_type": 3,
-      "thm16_type": 5,
+      "thm16_type": 6,
       "binom_type": 70
     },
     {
@@ -260,29 +263,29 @@
       "binom_mu": 56,
       "exact_match": true,
       "hmsz_type": 3,
-      "thm16_type": 6,
+      "thm16_type": 7,
       "binom_type": 21
     },
     {
       "n": 6,
       "k": 4,
       "hmsz_mu": 21,
-      "thm15_mu": 86,
+      "thm15_mu": 126,
       "binom_mu": 126,
-      "exact_match": false,
+      "exact_match": true,
       "hmsz_type": 3,
-      "thm16_type": 6,
+      "thm16_type": 7,
       "binom_type": 56
     },
     {
       "n": 6,
       "k": 5,
       "hmsz_mu": 21,
-      "thm15_mu": 107,
+      "thm15_mu": 192,
       "binom_mu": 252,
       "exact_match": false,
       "hmsz_type": 3,
-      "thm16_type": 6,
+      "thm16_type": 7,
       "binom_type": 126
     }
   ],
@@ -291,7 +294,29 @@
       "id": "B1",
       "n": 2,
       "k": 2,
-      "label": "m^2",
+      "label": "maximal square",
+      "factors": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
       "mu": 3,
       "mu_lb_thm15": 3,
       "mu_hmsz": 3,
@@ -300,22 +325,45 @@
       "type_lb": 2,
       "type_binom": 2,
       "full_supp": 1,
-      "corners": [
-        [
-          1,
-          0
-        ],
-        [
-          0,
-          1
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B2",
       "n": 2,
       "k": 3,
-      "label": "skewed 2D",
+      "label": "skewed 2D triple",
+      "factors": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            10
+          ]
+        ],
+        [
+          [
+            9,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            11,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
       "mu": 4,
       "mu_lb_thm15": 4,
       "mu_hmsz": 3,
@@ -324,26 +372,35 @@
       "type_lb": 3,
       "type_binom": 3,
       "full_supp": 2,
-      "corners": [
-        [
-          20,
-          0
-        ],
-        [
-          9,
-          4
-        ],
-        [
-          0,
-          14
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B3",
       "n": 2,
       "k": 2,
       "label": "same-slope unequal",
+      "factors": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      ],
       "mu": 4,
       "mu_lb_thm15": 3,
       "mu_hmsz": 3,
@@ -352,26 +409,39 @@
       "type_lb": 2,
       "type_binom": 2,
       "full_supp": 2,
-      "corners": [
-        [
-          4,
-          3
-        ],
-        [
-          2,
-          5
-        ],
-        [
-          1,
-          9
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B4",
       "n": 2,
       "k": 2,
       "label": "on-segment mixed",
+      "factors": [
+        [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
       "mu": 4,
       "mu_lb_thm15": 3,
       "mu_hmsz": 3,
@@ -380,26 +450,49 @@
       "type_lb": 2,
       "type_binom": 2,
       "full_supp": 2,
-      "corners": [
-        [
-          2,
-          0
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          0,
-          3
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B5",
       "n": 3,
       "k": 2,
-      "label": "CI eq (1,1,2)*(1,2,1)",
+      "label": "CI eq (1,1,2),(1,2,1)",
+      "factors": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
       "mu": 6,
       "mu_lb_thm15": 6,
       "mu_hmsz": 6,
@@ -408,29 +501,49 @@
       "type_lb": 3,
       "type_binom": 3,
       "full_supp": 0,
-      "corners": [
-        [
-          0,
-          0,
-          2
-        ],
-        [
-          0,
-          2,
-          0
-        ],
-        [
-          1,
-          0,
-          0
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B6",
       "n": 3,
       "k": 2,
-      "label": "CI gt (1,2,3)*(2,3,4)",
+      "label": "CI gt (1,2,3),(2,3,4)",
+      "factors": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ]
+      ],
       "mu": 9,
       "mu_lb_thm15": 6,
       "mu_hmsz": 6,
@@ -439,217 +552,354 @@
       "type_lb": 3,
       "type_binom": 3,
       "full_supp": 0,
-      "corners": [
-        [
-          0,
-          1,
-          6
-        ],
-        [
-          0,
-          4,
-          2
-        ],
-        [
-          1,
-          2,
-          3
-        ],
-        [
-          2,
-          1,
-          2
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B7",
       "n": 3,
       "k": 3,
       "label": "cyclic (1,1,5)",
+      "factors": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
       "mu": 10,
       "mu_lb_thm15": 10,
       "mu_hmsz": 6,
       "mu_binom": 10,
       "type": 6,
-      "type_lb": 3,
+      "type_lb": 4,
       "type_binom": 6,
       "full_supp": 1,
-      "corners": [
-        [
-          0,
-          0,
-          6
-        ],
-        [
-          0,
-          1,
-          1
-        ],
-        [
-          0,
-          6,
-          0
-        ],
-        [
-          1,
-          0,
-          1
-        ],
-        [
-          1,
-          1,
-          0
-        ],
-        [
-          6,
-          0,
-          0
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B8",
       "n": 3,
       "k": 3,
       "label": "cyclic (1,2,4)",
+      "factors": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      ],
       "mu": 13,
       "mu_lb_thm15": 10,
       "mu_hmsz": 6,
       "mu_binom": 10,
       "type": 9,
-      "type_lb": 3,
+      "type_lb": 4,
       "type_binom": 6,
       "full_supp": 1,
-      "corners": [
-        [
-          0,
-          0,
-          6
-        ],
-        [
-          0,
-          1,
-          4
-        ],
-        [
-          0,
-          2,
-          2
-        ],
-        [
-          0,
-          6,
-          0
-        ],
-        [
-          1,
-          4,
-          0
-        ],
-        [
-          2,
-          0,
-          2
-        ],
-        [
-          2,
-          2,
-          0
-        ],
-        [
-          4,
-          0,
-          1
-        ],
-        [
-          6,
-          0,
-          0
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B9",
       "n": 3,
       "k": 3,
-      "label": "generic (2,3,5),(3,7,2),(5,2,3)",
+      "label": "generic (2,3,5) perm",
+      "factors": [
+        [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            5
+          ]
+        ],
+        [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ]
+      ],
       "mu": 13,
       "mu_lb_thm15": 10,
       "mu_hmsz": 6,
       "mu_binom": 10,
       "type": 9,
-      "type_lb": 3,
+      "type_lb": 4,
       "type_binom": 6,
       "full_supp": 1,
-      "corners": [
-        [
-          1,
-          1,
-          9
-        ],
-        [
-          1,
-          2,
-          6
-        ],
-        [
-          1,
-          4,
-          4
-        ],
-        [
-          1,
-          11,
-          1
-        ],
-        [
-          2,
-          8,
-          1
-        ],
-        [
-          4,
-          1,
-          4
-        ],
-        [
-          4,
-          4,
-          1
-        ],
-        [
-          6,
-          1,
-          2
-        ],
-        [
-          9,
-          1,
-          1
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B10",
       "n": 3,
       "k": 3,
-      "label": "mixed (x^2,y^2,z^2,xy/xz/yz)",
+      "label": "mixed xy, xz, yz",
+      "factors": [
+        [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
       "mu": 28,
       "mu_lb_thm15": 10,
       "mu_hmsz": 6,
       "mu_binom": 10,
       "type": 21,
-      "type_lb": 3,
+      "type_lb": 4,
       "type_binom": 6,
       "full_supp": 10,
-      "corners": []
+      "box_checked": true
     },
     {
       "id": "B11",
       "n": 4,
       "k": 2,
-      "label": "CI eq (1,1,2,2)*(1,1,1,2)",
+      "label": "CI eq (1,1,2,2),(1,1,1,2)",
+      "factors": [
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      ],
       "mu": 10,
       "mu_lb_thm15": 10,
       "mu_hmsz": 10,
@@ -658,351 +908,361 @@
       "type_lb": 4,
       "type_binom": 4,
       "full_supp": 0,
-      "corners": [
-        [
-          0,
-          0,
-          0,
-          3
-        ],
-        [
-          0,
-          0,
-          2,
-          1
-        ],
-        [
-          0,
-          1,
-          0,
-          1
-        ],
-        [
-          1,
-          0,
-          0,
-          1
-        ]
-      ]
+      "box_checked": true
     },
     {
       "id": "B12",
       "n": 4,
       "k": 3,
       "label": "CI cyclic (1,1,1,3)",
-      "mu": 20,
-      "mu_lb_thm15": 20,
-      "mu_hmsz": 10,
-      "mu_binom": 20,
-      "type": 10,
-      "type_lb": 4,
-      "type_binom": 10,
-      "full_supp": 0,
-      "corners": [
-        [
-          0,
-          0,
-          0,
-          4
-        ],
-        [
-          0,
-          0,
-          1,
-          1
-        ],
-        [
-          0,
-          0,
-          4,
-          0
-        ],
-        [
-          0,
-          1,
-          0,
-          1
-        ],
-        [
-          0,
-          1,
-          1,
-          0
-        ],
-        [
-          0,
-          2,
-          0,
-          0
-        ],
-        [
-          1,
-          0,
-          0,
-          1
-        ],
-        [
-          1,
-          0,
-          1,
-          0
-        ],
-        [
-          1,
-          1,
-          0,
-          0
-        ],
-        [
-          4,
-          0,
-          0,
-          0
-        ]
-      ]
-    },
-    {
-      "id": "B13",
-      "n": 4,
-      "k": 4,
-      "label": "CI cyclic (1,1,1,2)",
-      "mu": 35,
-      "mu_lb_thm15": 27,
-      "mu_hmsz": 10,
-      "mu_binom": 35,
-      "type": 20,
-      "type_lb": 4,
-      "type_binom": 20,
-      "full_supp": 1,
-      "corners": [
-        [
-          0,
-          0,
-          0,
-          4
-        ],
-        [
-          0,
-          0,
-          1,
-          2
-        ],
-        [
-          0,
-          0,
-          2,
-          1
-        ],
-        [
-          0,
-          0,
-          4,
-          0
-        ],
-        [
-          0,
-          1,
-          0,
-          2
-        ],
-        [
-          0,
-          1,
-          1,
-          1
-        ],
-        [
-          0,
-          1,
-          2,
-          0
-        ],
-        [
-          0,
-          2,
-          0,
-          1
-        ],
-        [
-          0,
-          2,
-          1,
-          0
-        ],
-        [
-          0,
-          4,
-          0,
-          0
-        ],
-        [
-          1,
-          0,
-          0,
-          2
-        ],
-        [
-          1,
-          0,
-          1,
-          1
-        ],
-        [
-          1,
-          0,
-          2,
-          0
-        ],
-        [
-          1,
-          1,
-          0,
-          1
-        ],
-        [
-          1,
-          1,
-          1,
-          0
-        ],
-        [
-          1,
-          2,
-          0,
-          0
-        ],
-        [
-          2,
-          0,
-          0,
-          1
-        ],
-        [
-          2,
-          0,
-          1,
-          0
-        ],
-        [
-          2,
-          1,
-          0,
-          0
-        ],
-        [
-          4,
-          0,
-          0,
-          0
-        ]
-      ]
-    }
-  ],
-  "newton_polygon_checks": [
-    {
-      "id": "B1",
-      "t_list": [
-        1,
-        1
-      ],
-      "t_sum": 2,
-      "mu": 3,
-      "lb": 3,
-      "edges": [
+      "factors": [
         [
           [
             1,
-            -1
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            3
           ]
         ],
         [
           [
             1,
-            -1
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "B2",
-      "t_list": [
-        1,
-        1,
-        1
-      ],
-      "t_sum": 3,
-      "mu": 4,
-      "lb": 4,
-      "edges": [
-        [
+            0,
+            0,
+            0
+          ],
           [
+            0,
             1,
-            -10
-          ]
-        ],
-        [
+            0,
+            0
+          ],
           [
-            9,
-            -4
-          ]
-        ],
-        [
+            0,
+            0,
+            3,
+            0
+          ],
           [
-            11,
-            -1
-          ]
-        ]
-      ]
-    },
-    {
-      "id": "B3",
-      "t_list": [
-        1,
-        1
-      ],
-      "t_sum": 2,
-      "mu": 4,
-      "lb": 3,
-      "edges": [
-        [
-          [
-            2,
-            -4
+            0,
+            0,
+            0,
+            1
           ]
         ],
         [
           [
             3,
-            -6
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
           ]
         ]
-      ]
+      ],
+      "mu": 20,
+      "mu_lb_thm15": 20,
+      "mu_hmsz": 10,
+      "mu_binom": 20,
+      "type": 10,
+      "type_lb": 5,
+      "type_binom": 10,
+      "full_supp": 0,
+      "box_checked": true
     },
     {
-      "id": "B4",
-      "t_list": [
-        1,
-        1
-      ],
-      "t_sum": 2,
-      "mu": 4,
-      "lb": 3,
-      "edges": [
+      "id": "B13",
+      "n": 4,
+      "k": 4,
+      "label": "CI cyclic (2,1,1,1)",
+      "factors": [
         [
           [
             2,
-            -2
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
           ]
         ],
         [
           [
             1,
-            -2
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            2
           ]
         ]
-      ]
+      ],
+      "mu": 35,
+      "mu_lb_thm15": 35,
+      "mu_hmsz": 10,
+      "mu_binom": 35,
+      "type": 20,
+      "type_lb": 5,
+      "type_binom": 20,
+      "full_supp": 1,
+      "box_checked": true
     }
   ],
+  "benchmark_b14_shared_prime": {
+    "id": "B14",
+    "n": 4,
+    "h": 3,
+    "prime": "(x_1, x_2, x_3)",
+    "I": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        1
+      ]
+    ],
+    "J": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "IJ": [
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        3,
+        0,
+        1
+      ]
+    ],
+    "I_prime": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ],
+    "J_prime": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ]
+    ],
+    "p_primary_components": 3,
+    "p_primary_corners": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ]
+  },
   "rational_kkt_witnesses": {
     "B7": {
       "w": [
@@ -1040,14 +1300,14 @@
     },
     "B8": {
       "w": [
-        "1/2",
-        "1/2",
-        "1/2"
+        "1",
+        "1",
+        "1"
       ],
       "sigma": [
-        "1/2",
-        "1/2",
-        "1/2"
+        "1",
+        "1",
+        "1"
       ],
       "u_min": [
         1,
@@ -1074,14 +1334,14 @@
     },
     "B9": {
       "w": [
-        "1/3",
-        "1/3",
-        "1/3"
+        "1",
+        "1",
+        "1"
       ],
       "sigma": [
-        "2/3",
-        "2/3",
-        "2/3"
+        "2",
+        "2",
+        "2"
       ],
       "u_min": [
         2,
@@ -1186,5 +1446,11 @@
         ]
       ]
     }
+  },
+  "check_3x4_example": {
+    "mu": 15,
+    "mu_lb": 15,
+    "full_supp": 3,
+    "full_supp_lb": 3
   }
 }

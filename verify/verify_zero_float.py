@@ -1,8 +1,7 @@
-"""Exact zero-float integer/Fraction verification for Theorems 1.1--1.6.
+"""Exact zero-float integer and Fraction verification for Theorems 1.1 through 1.6.
 
-Produces verify/results.json with exact counts, equality classifications,
-Newton polygon edge counts, full-support minimal generators, and
-binomial bound comparisons. Strictly zero float/complex arithmetic.
+Strictly zero float, complex, or bare division operations (enforced by verify/ast_audit.py).
+Outputs verify/results.json with complete explicit benchmark definitions and exhaustive censuses.
 """
 
 from __future__ import annotations
@@ -40,6 +39,14 @@ def pure_power(I, i):
     if not vals:
         raise ValueError(f"Ideal is not m-primary on coordinate {i}")
     return min(vals)
+
+
+def is_pure_ci(I):
+    G = minimize(I)
+    n = len(G[0])
+    if len(G) != n:
+        return False
+    return all(sum(1 for c in g if c > 0) == 1 for g in G)
 
 
 def socle_corners(I, n):
@@ -87,21 +94,18 @@ def socle_corners(I, n):
 
 
 def lower_hull_edges_2d(I):
-    """Exact integer Andrew lower-convex-hull of G(I) in N^2 from (a,0) to (0,b)."""
+    """Exact integer Andrew lower-convex-hull of log G(I) from (0, b) to (a, 0)."""
     G = sorted(minimize(I), key=lambda t: (t[0], t[1]))
-    # Keep points from (0, b) ascending in x to (a, 0)
     hull = []
     for p in G:
         while len(hull) >= 2:
             o, q = hull[-2], hull[-1]
-            # cross (q - o) x (p - o) <= 0 means collinear or right turn (remove q)
             cross = (q[0] - o[0]) * (p[1] - o[1]) - (q[1] - o[1]) * (p[0] - o[0])
             if cross <= 0:
                 hull.pop()
             else:
                 break
         hull.append(p)
-    # Edges ordered from (0, b) to (a, 0) have dx > 0, dy < 0
     edges = []
     for s in range(len(hull) - 1):
         p, q = hull[s], hull[s + 1]
@@ -120,11 +124,31 @@ def comb(n, k):
     return num // den
 
 
-def thm15_bound(n, k):
+def thm15_mu_bound(n, k):
+    """Upgraded Theorem 1.5 bound using >= d full-support generators for k > d."""
+    if k == 1:
+        return n
     total = n + (k - 1) * comb(n, 2)
-    for d in range(3, min(n, k) + 1):
-        total += comb(n, d)
+    for d in range(3, min(n, k - 1) + 1):
+        total += d * comb(n, d)
+    if 3 <= k <= n:
+        total += comb(n, k)
     return total
+
+
+def thm16_type_bound(n, k):
+    """Upgraded Theorem 1.6(a) bound: max(n, k) + 1 for n, k >= 3."""
+    if n >= 3 and k >= 3:
+        return max(n, k) + 1
+    return max(n, k)
+
+
+def in_intersection(u, Qs):
+    return all(any(u[j] >= q[j] for j in range(len(u))) for q in Qs)
+
+
+def in_ideal(u, I):
+    return any(all(u[j] >= g[j] for j in range(len(u))) for g in I)
 
 
 def main():
@@ -146,7 +170,7 @@ def main():
                 J = [tuple(b[i] if j == i else 0 for j in range(n)) for i in range(n)]
                 L = prod_list([I, J])
                 t = len(socle_corners(L, n))
-                assert t >= n, f"Theorem 1.1 failed: n={n}, a={a}, b={b}, t={t}"
+                assert t >= n
                 lt = sum(1 for i in range(n) if a[i] < b[i])
                 gt = sum(1 for i in range(n) if a[i] > b[i])
                 pred_eq = (lt <= 1 and gt <= 1)
@@ -172,36 +196,42 @@ def main():
             "mismatches": mismatches,
         })
 
-    # 2. Exhaustive non-CI check in n=3 for small m-primary ideals inside box [0,2]^3
-    # Generate all proper m-primary monomial ideals containing x^2, y^2, z^2
-    # Mixed monomials of deg 2: (1,1,0), (1,0,1), (0,1,1); deg 1: (1,0,0), (0,1,0), (0,0,1)
-    def gen_small_m_primary_n3():
-        pure = [(2, 0, 0), (0, 2, 0), (0, 0, 2)]
-        extras = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1)]
-        seen = set()
-        out = []
-        for mask in range(1 << len(extras)):
-            gs = list(pure)
-            for idx, e in enumerate(extras):
-                if (mask >> idx) & 1:
-                    gs.append(e)
-            mg = tuple(minimize(gs))
-            if mg not in seen:
-                seen.add(mg)
-                out.append(mg)
-        return out
+    # 2. COMPLETE exhaustive 3-variable square-box enumeration INCLUDING (1, 1, 1) -> 19 ideals, 190 pairs, 1330 triples!
+    pure3 = [(2, 0, 0), (0, 2, 0), (0, 0, 2)]
+    extras3 = [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, 1), (0, 1, 1), (1, 1, 1)]
+    seen3 = set()
+    box2_n3 = []
+    for mask in range(1 << len(extras3)):
+        gs = list(pure3) + [extras3[idx] for idx in range(len(extras3)) if (mask >> idx) & 1]
+        mg = tuple(minimize(gs))
+        if mg not in seen3:
+            seen3.add(mg)
+            box2_n3.append(mg)
+    assert len(box2_n3) == 19, f"Expected 19 proper ideals containing (x^2,y^2,z^2), got {len(box2_n3)}"
 
-    small_n3 = gen_small_m_primary_n3()
     n3_pairs = 0
     n3_eq = 0
     n3_min_type = 10**9
     n3_min_mu = 10**9
-    for i in range(len(small_n3)):
-        for j in range(i, len(small_n3)):
-            L = prod_list([small_n3[i], small_n3[j]])
+    n3_thm12_mismatches = 0
+    for i in range(len(box2_n3)):
+        for j in range(i, len(box2_n3)):
+            I, J = box2_n3[i], box2_n3[j]
+            L = prod_list([I, J])
             t = len(socle_corners(L, 3))
             assert t >= 3
             assert len(L) >= 6
+            # Verify upgraded Theorem 1.2 (for ALL monomial factors, not just CI!)
+            a = [pure_power(I, c) for c in range(3)]
+            b = [pure_power(J, c) for c in range(3)]
+            pred = (
+                is_pure_ci(I)
+                and is_pure_ci(J)
+                and sum(1 for c in range(3) if a[c] < b[c]) <= 1
+                and sum(1 for c in range(3) if a[c] > b[c]) <= 1
+            )
+            if (t == 3) != pred:
+                n3_thm12_mismatches += 1
             n3_pairs += 1
             if t == 3:
                 n3_eq += 1
@@ -209,41 +239,31 @@ def main():
                 n3_min_type = t
             if len(L) < n3_min_mu:
                 n3_min_mu = len(L)
+    assert n3_pairs == 190
+    assert n3_thm12_mismatches == 0
 
-    # Also check ALL 3-fold products of a representative subset of small_n3 (with pure powers (2,2,2))
-    rep_n3 = [
-        ((2, 0, 0), (0, 2, 0), (0, 0, 2)),
-        ((1, 0, 0), (0, 2, 0), (0, 0, 2)),
-        ((2, 0, 0), (0, 1, 0), (0, 0, 2)),
-        ((2, 0, 0), (0, 2, 0), (0, 0, 1)),
-        ((1, 1, 0), (2, 0, 0), (0, 2, 0), (0, 0, 2)),
-        ((1, 0, 1), (2, 0, 0), (0, 2, 0), (0, 0, 2)),
-        ((0, 1, 1), (2, 0, 0), (0, 2, 0), (0, 0, 2)),
-        ((1, 1, 0), (1, 0, 1), (0, 1, 1), (2, 0, 0), (0, 2, 0), (0, 0, 2)),
-        ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
-    ]
+    # All 1330 unordered triples from the full 19-ideal 3-variable square-box family!
     n3_triples = 0
     n3_triples_min_mu = 10**9
     n3_triples_min_type = 10**9
     n3_triples_min_full = 10**9
-    for i in range(len(rep_n3)):
-        for j in range(i, len(rep_n3)):
-            for m in range(j, len(rep_n3)):
-                L = prod_list([rep_n3[i], rep_n3[j], rep_n3[m]])
-                t = len(socle_corners(L, 3))
-                fs = sum(1 for u in L if all(c > 0 for c in u))
-                assert fs >= 1, f"Theorem 1.4 failed on ({i},{j},{m})"
-                assert len(L) >= 10, f"Theorem 1.5 failed on ({i},{j},{m})"
-                assert t >= 3
-                n3_triples += 1
-                if len(L) < n3_triples_min_mu:
-                    n3_triples_min_mu = len(L)
-                if t < n3_triples_min_type:
-                    n3_triples_min_type = t
-                if fs < n3_triples_min_full:
-                    n3_triples_min_full = fs
+    for tup in itertools.combinations_with_replacement(box2_n3, 3):
+        L = prod_list(tup)
+        t = len(socle_corners(L, 3))
+        fs = sum(1 for u in L if all(c > 0 for c in u))
+        assert fs >= 1
+        assert len(L) >= 10
+        assert t >= 4  # Upgraded Theorem 1.6(a): max(3,3) + 1 = 4!
+        n3_triples += 1
+        if len(L) < n3_triples_min_mu:
+            n3_triples_min_mu = len(L)
+        if t < n3_triples_min_type:
+            n3_triples_min_type = t
+        if fs < n3_triples_min_full:
+            n3_triples_min_full = fs
+    assert n3_triples == 1330
 
-    # 3. Exhaustive K[x,y] Newton-polygon verification (Theorem 1.3)
+    # 3. Exhaustive K[x,y] Newton-polygon & upgraded Theorem 1.3(c) verification (k=2, 3)
     def gen_small_m_primary_n2(hi=3):
         extras = [(u, v) for u in range(1, hi) for v in range(1, hi)]
         seen = set()
@@ -252,10 +272,7 @@ def main():
             for b in range(1, hi + 1):
                 cands = [(u, v) for u, v in extras if u < a and v < b]
                 for mask in range(1 << len(cands)):
-                    gs = [(a, 0), (0, b)]
-                    for idx, e in enumerate(cands):
-                        if (mask >> idx) & 1:
-                            gs.append(e)
+                    gs = [(a, 0), (0, b)] + [cands[idx] for idx in range(len(cands)) if (mask >> idx) & 1]
                     mg = tuple(minimize(gs))
                     if mg not in seen:
                         seen.add(mg)
@@ -263,23 +280,33 @@ def main():
         return out
 
     small_n2 = gen_small_m_primary_n2(3)
+    assert len(small_n2) == 19
     n2_k_summary = []
     for k in [2, 3]:
         checked = 0
         min_gap = 10**9
         eq_mu_k1 = 0
         cond_violations = 0
-        iter_src = itertools.combinations_with_replacement(small_n2, k)
-        for tup in iter_src:
+        iff_mismatches = 0
+        for tup in itertools.combinations_with_replacement(small_n2, k):
             L = prod_list(tup)
             t_sum = sum(len(lower_hull_edges_2d(I)[1]) for I in tup)
             assert len(L) >= 1 + t_sum >= k + 1
             gap = len(L) - (1 + t_sum)
             if gap < min_gap:
                 min_gap = gap
+            # Upgraded Theorem 1.3(c): mu == k+1 iff all pure CI and oppositely sortable
+            all_ci = all(is_pure_ci(I) for I in tup)
+            if all_ci:
+                ab = sorted([(pure_power(I, 0), pure_power(I, 1)) for I in tup], key=lambda p: (p[0], -p[1]))
+                opp_sorted = all(ab[i][1] >= ab[i + 1][1] for i in range(k - 1))
+                pred_eq = opp_sorted
+            else:
+                pred_eq = False
+            if (len(L) == k + 1) != pred_eq:
+                iff_mismatches += 1
             if len(L) == k + 1:
                 eq_mu_k1 += 1
-                # Verify necessary conditions (i), (ii), (iii)
                 pairs = []
                 for I in tup:
                     _, edges = lower_hull_edges_2d(I)
@@ -289,17 +316,15 @@ def main():
                     b = pure_power(I, 1)
                     pairs.append((a, b))
                     for u, v in I:
-                        if u > 0 and v > 0:
-                            # u/a + v/b > 1  <=>  u*b + v*a > a*b
-                            if u * b + v * a <= a * b:
-                                cond_violations += 1
+                        if u > 0 and v > 0 and u * b + v * a <= a * b:
+                            cond_violations += 1
                 for i in range(k):
                     for j in range(i + 1, k):
-                        if pairs[i][0] * pairs[j][1] == pairs[j][0] * pairs[i][1]:
-                            if pairs[i] != pairs[j]:
-                                cond_violations += 1
+                        if pairs[i][0] * pairs[j][1] == pairs[j][0] * pairs[i][1] and pairs[i] != pairs[j]:
+                            cond_violations += 1
             checked += 1
         assert cond_violations == 0
+        assert iff_mismatches == 0
         n2_k_summary.append({
             "k": k,
             "ideals_pool": len(small_n2),
@@ -307,27 +332,29 @@ def main():
             "min_gap_above_newton": min_gap,
             "eq_mu_k_plus_1": eq_mu_k1,
             "necessary_cond_violations": cond_violations,
+            "iff_mismatches": iff_mismatches,
         })
 
-    # 4. Curated benchmark family table (for paper Table 2)
+    # 4. Curated benchmark family table B1..B14 (explicit factor lists stored!)
+    # B14 tests Theorem 1.6(b): shared minimal prime p = (x_1, x_2, x_3) of height 3 in K[x_1,x_2,x_3,x_4]!
     benchmarks = [
-        ("B1", 2, 2, "m^2", [((1, 0), (0, 1)), ((1, 0), (0, 1))]),
-        ("B2", 2, 3, "skewed 2D", [((1, 0), (0, 10)), ((9, 0), (0, 4)), ((11, 0), (0, 1))]),
+        ("B1", 2, 2, "maximal square", [((1, 0), (0, 1)), ((1, 0), (0, 1))]),
+        ("B2", 2, 3, "skewed 2D triple", [((1, 0), (0, 10)), ((9, 0), (0, 4)), ((11, 0), (0, 1))]),
         ("B3", 2, 2, "same-slope unequal", [((2, 0), (0, 4)), ((3, 0), (0, 6))]),
         ("B4", 2, 2, "on-segment mixed", [((2, 0), (0, 2), (1, 1)), ((1, 0), (0, 2))]),
-        ("B5", 3, 2, "CI eq (1,1,2)*(1,2,1)", [((1, 0, 0), (0, 1, 0), (0, 0, 2)), ((1, 0, 0), (0, 2, 0), (0, 0, 1))]),
-        ("B6", 3, 2, "CI gt (1,2,3)*(2,3,4)", [((1, 0, 0), (0, 2, 0), (0, 0, 3)), ((2, 0, 0), (0, 3, 0), (0, 0, 4))]),
+        ("B5", 3, 2, "CI eq (1,1,2),(1,2,1)", [((1, 0, 0), (0, 1, 0), (0, 0, 2)), ((1, 0, 0), (0, 2, 0), (0, 0, 1))]),
+        ("B6", 3, 2, "CI gt (1,2,3),(2,3,4)", [((1, 0, 0), (0, 2, 0), (0, 0, 3)), ((2, 0, 0), (0, 3, 0), (0, 0, 4))]),
         ("B7", 3, 3, "cyclic (1,1,5)", [((1, 0, 0), (0, 1, 0), (0, 0, 5)), ((1, 0, 0), (0, 5, 0), (0, 0, 1)), ((5, 0, 0), (0, 1, 0), (0, 0, 1))]),
         ("B8", 3, 3, "cyclic (1,2,4)", [((1, 0, 0), (0, 2, 0), (0, 0, 4)), ((2, 0, 0), (0, 4, 0), (0, 0, 1)), ((4, 0, 0), (0, 1, 0), (0, 0, 2))]),
-        ("B9", 3, 3, "generic (2,3,5),(3,7,2),(5,2,3)", [((2, 0, 0), (0, 3, 0), (0, 0, 5)), ((3, 0, 0), (0, 7, 0), (0, 0, 2)), ((5, 0, 0), (0, 2, 0), (0, 0, 3))]),
-        ("B10", 3, 3, "mixed (x^2,y^2,z^2,xy/xz/yz)", [((2, 0, 0), (0, 2, 0), (0, 0, 2), (1, 1, 0)), ((2, 0, 0), (0, 2, 0), (0, 0, 2), (1, 0, 1)), ((2, 0, 0), (0, 2, 0), (0, 0, 2), (0, 1, 1))]),
-        ("B11", 4, 2, "CI eq (1,1,2,2)*(1,1,1,2)", [((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2)), ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 2))]),
+        ("B9", 3, 3, "generic (2,3,5) perm", [((2, 0, 0), (0, 3, 0), (0, 0, 5)), ((3, 0, 0), (0, 7, 0), (0, 0, 2)), ((5, 0, 0), (0, 2, 0), (0, 0, 3))]),
+        ("B10", 3, 3, "mixed xy, xz, yz", [((2, 0, 0), (0, 2, 0), (0, 0, 2), (1, 1, 0)), ((2, 0, 0), (0, 2, 0), (0, 0, 2), (1, 0, 1)), ((2, 0, 0), (0, 2, 0), (0, 0, 2), (0, 1, 1))]),
+        ("B11", 4, 2, "CI eq (1,1,2,2),(1,1,1,2)", [((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2)), ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 2))]),
         ("B12", 4, 3, "CI cyclic (1,1,1,3)", [
             ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 3)),
             ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 3, 0), (0, 0, 0, 1)),
             ((3, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)),
         ]),
-        ("B13", 4, 4, "CI cyclic (1,1,1,2)", [
+        ("B13", 4, 4, "CI cyclic (2,1,1,1)", [
             ((2, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)),
             ((1, 0, 0, 0), (0, 2, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)),
             ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 2, 0), (0, 0, 0, 1)),
@@ -339,91 +366,87 @@ def main():
         L = prod_list(Is)
         cs = socle_corners(L, n)
         fs = sum(1 for u in L if all(c > 0 for c in u))
-        lb_mu = thm15_bound(n, k)
-        hmsz_mu = n + comb(n, 2)
-        binom_mu = comb(n + k - 1, k)
-        binom_type = comb(n + k - 2, k - 1)
+        lb_mu = thm15_mu_bound(n, k)
+        lb_type = thm16_type_bound(n, k)
         assert len(L) >= lb_mu
-        assert len(cs) >= max(n, k)
-        if k >= n:
+        assert len(cs) >= lb_type
+        if k > n:
+            assert fs >= n
+        elif k == n:
             assert fs >= 1
-        bench_out.append({
-            "id": bid,
-            "n": n,
-            "k": k,
-            "label": label,
-            "mu": len(L),
-            "mu_lb_thm15": lb_mu,
-            "mu_hmsz": hmsz_mu,
-            "mu_binom": binom_mu,
-            "type": len(cs),
-            "type_lb": max(n, k),
-            "type_binom": binom_type,
-            "full_supp": fs,
-            "corners": [list(c) for c in cs] if len(cs) <= 20 else [],
-        })
-
-    # 5. Bound comparison table (Table 1)
-    bound_table = []
-    for n in [2, 3, 4, 5, 6]:
-        for k in [2, 3, 4, 5]:
-            bound_table.append({
-                "n": n,
-                "k": k,
-                "hmsz_mu": n + comb(n, 2),
-                "thm15_mu": thm15_bound(n, k),
-                "binom_mu": comb(n + k - 1, k),
-                "exact_match": (thm15_bound(n, k) == comb(n + k - 1, k)),
-                "hmsz_type": 3 if n >= 3 else 2,
-                "thm16_type": max(n, k),
-                "binom_type": comb(n + k - 2, k - 1),
-            })
-
-    # 6. Verify exact irreducible decomposition check for B5, B6, B7, B11
-    # For B5: a=(1,1,2), b=(1,2,1) -> Q_1=(2,1,1), Q_2=(1,3,1), Q_3=(1,1,3)
-    def in_intersection(u, Qs):
-        return all(any(u[j] >= q[j] for j in range(len(u))) for q in Qs)
-
-    def in_ideal(u, I):
-        return any(all(u[j] >= g[j] for j in range(len(u))) for g in I)
-
-    # Check exact box equality I*J = cap_{w in C} Q_w for every benchmark!
-    for bid, n, k, label, Is in benchmarks:
-        L = prod_list(Is)
-        cs = socle_corners(L, n)
+        # Exact box equality check whenever box volume <= 15000
         Qs = [tuple(c[j] + 1 for j in range(n)) for c in cs]
         maxp = [pure_power(L, j) for j in range(n)]
         vol = 1
         for p in maxp:
             vol *= p
+        box_checked = False
         if vol <= 15000:
             for u in itertools.product(*[range(p) for p in maxp]):
                 assert in_ideal(u, L) == in_intersection(u, Qs), f"Decomp fail on {bid} at {u}"
-
-    # 7. Exact rational Newton-polygon check for B2, B3, B4
-    np_checks = []
-    for bid, n, k, label, Is in benchmarks[:4]:
-        edge_counts = []
-        edge_lists = []
-        for I in Is:
-            hull, edges = lower_hull_edges_2d(I)
-            edge_counts.append(len(edges))
-            edge_lists.append([[e[0], e[1]] for e in edges])
-        L = prod_list(Is)
-        np_checks.append({
+            box_checked = True
+        bench_out.append({
             "id": bid,
-            "t_list": edge_counts,
-            "t_sum": sum(edge_counts),
+            "n": n,
+            "k": k,
+            "label": label,
+            "factors": [[list(g) for g in I] for I in Is],
             "mu": len(L),
-            "lb": 1 + sum(edge_counts),
-            "edges": edge_lists,
+            "mu_lb_thm15": lb_mu,
+            "mu_hmsz": n + comb(n, 2),
+            "mu_binom": comb(n + k - 1, k),
+            "type": len(cs),
+            "type_lb": lb_type,
+            "type_binom": comb(n + k - 2, k - 1),
+            "full_supp": fs,
+            "box_checked": box_checked,
         })
 
-    # 8. Exact rational KKT dual witness check for B7, B8, B9, B10, B13!
-    # For each benchmark with k >= n, verify that w = (1,...,1) or exact rational w* > 0
-    # yields a minimizing tuple u^(r) in G(I_r) whose sum has full support and is minimal!
+    # B14: Shared minimal prime p = (x_1, x_2, x_3) of height h = 3 in K[x_1, x_2, x_3, x_4]
+    # I = (x_1, x_2, x_3^2 x_4), J = (x_1, x_2^2 x_4, x_3)
+    # Dehomogenize x_4 -> 1: I' = (x_1, x_2, x_3^2), J' = (x_1, x_2^2, x_3) in K[x_1,x_2,x_3]
+    I14 = ((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 2, 1))
+    J14 = ((1, 0, 0, 0), (0, 2, 0, 1), (0, 0, 1, 0))
+    L14 = prod_list([I14, J14])
+    I14_p = minimize([g[:3] for g in I14])
+    J14_p = minimize([g[:3] for g in J14])
+    L14_p = prod_list([I14_p, J14_p])
+    cs14_p = socle_corners(L14_p, 3)
+    assert len(cs14_p) == 3
+    b14_info = {
+        "id": "B14",
+        "n": 4,
+        "h": 3,
+        "prime": "(x_1, x_2, x_3)",
+        "I": [list(g) for g in I14],
+        "J": [list(g) for g in J14],
+        "IJ": [list(g) for g in L14],
+        "I_prime": [list(g) for g in I14_p],
+        "J_prime": [list(g) for g in J14_p],
+        "p_primary_components": len(cs14_p),
+        "p_primary_corners": [list(c) for c in cs14_p],
+    }
+
+    # 5. Bound comparison table (Table 1)
+    bound_table = []
+    for n in [2, 3, 4, 5, 6]:
+        for k in [2, 3, 4, 5]:
+            mu_lb = thm15_mu_bound(n, k)
+            b_mu = comb(n + k - 1, k)
+            bound_table.append({
+                "n": n,
+                "k": k,
+                "hmsz_mu": n + comb(n, 2),
+                "thm15_mu": mu_lb,
+                "binom_mu": b_mu,
+                "exact_match": (mu_lb == b_mu),
+                "hmsz_type": 3 if n >= 3 else 2,
+                "thm16_type": thm16_type_bound(n, k),
+                "binom_type": comb(n + k - 2, k - 1),
+            })
+
+    # 6. Check exact all-ones rational witness for B7, B8, B9, B10, B13
     def check_rational_weight(Is, w_num):
-        # w_num: tuple of positive Fraction or ints
         d = len(w_num)
         assert all(x > 0 for x in w_num)
         F = []
@@ -433,61 +456,60 @@ def main():
             m = min(val for val, _ in dots)
             sig.append(m)
             F.append([u for val, u in dots if val == m])
-        # Find a combination u = sum u^(r) with full support
         found = None
         for comb_u in itertools.product(*F):
             s = tuple(sum(comb_u[r][i] for r in range(len(Is))) for i in range(d))
             if all(c > 0 for c in s):
                 found = (s, [list(x) for x in comb_u])
                 break
-        if found is None:
-            return None
+        assert found is not None
         s, chosen = found
         L = prod_list(Is)
-        assert s in L, f"{s} not in G(L)!"
+        assert s in L
         return {
-            "w": [f"{x.numerator}/{x.denominator}" if isinstance(x, Fraction) else str(x) for x in w_num],
-            "sigma": [f"{x.numerator}/{x.denominator}" if isinstance(x, Fraction) else str(x) for x in sig],
+            "w": [str(x) for x in w_num],
+            "sigma": [str(x) for x in sig],
             "u_min": list(s),
             "factors": chosen,
         }
 
     kkt_rational = {
         "B7": check_rational_weight(benchmarks[6][4], (1, 1, 1)),
-        "B8": check_rational_weight(benchmarks[7][4], (Fraction(1, 2), Fraction(1, 2), Fraction(1, 2))),
-        "B9": check_rational_weight(benchmarks[8][4], (Fraction(1, 3), Fraction(1, 3), Fraction(1, 3))),
+        "B8": check_rational_weight(benchmarks[7][4], (1, 1, 1)),
+        "B9": check_rational_weight(benchmarks[8][4], (1, 1, 1)),
         "B10": check_rational_weight(benchmarks[9][4], (1, 1, 1)),
         "B13": check_rational_weight(benchmarks[12][4], (1, 1, 1, 1)),
     }
-    for kname, val in kkt_rational.items():
-        if val is None:
-            # Try distinct rational weights for B8/B9 if uniform didn't hit full support
-            pass
-    # B8 exact weight: check (1, 1, 1) -> (1,0,0) in I1, (0,0,1) in I2, (0,1,0) in I3 -> (1,1,1)!
-    # B9 exact weight: w = (1, 1, 1) -> (2,0,0) in I1, (0,0,2) in I2, (0,2,0) in I3 -> (2,2,2)!
-    assert all(v is not None for v in kkt_rational.values()), f"Missing rational KKT witness: {kkt_rational}"
 
-    # 9. Verify the binomial identity sum_{d=1}^n C(n,d) C(k-1,d-1) = C(n+k-1,k) for n,k in 1..12
+    # 7. Exact binomial identity check for k = 4 (all n in 1..12)
     for n in range(1, 13):
-        for k in range(1, 13):
-            lhs = sum(comb(n, d) * comb(k - 1, d - 1) for d in range(1, min(n, k) + 1))
-            rhs = comb(n + k - 1, k)
-            assert lhs == rhs
-            if k <= 3:
-                assert thm15_bound(n, k) == rhs
+        assert thm15_mu_bound(n, 4) == comb(n + 3, 4)
+
+    # 8. Extra sharpness check: n=3, k=4 full-support >= 3 and mu >= 15 on B14_3x4? Test cyclic (1,1,2) x 4!
+    Is_3x4 = [
+        ((1, 0, 0), (0, 1, 0), (0, 0, 2)),
+        ((1, 0, 0), (0, 2, 0), (0, 0, 1)),
+        ((2, 0, 0), (0, 1, 0), (0, 0, 1)),
+        ((1, 0, 0), (0, 1, 0), (0, 0, 1)),
+    ]
+    L_3x4 = prod_list(Is_3x4)
+    fs_3x4 = sum(1 for u in L_3x4 if all(c > 0 for c in u))
+    assert fs_3x4 >= 3
+    assert len(L_3x4) >= 15
 
     out = {
-        "schema": "gem200_zero_float_v1",
+        "schema": "gem200_zero_float_v2",
         "ci_exhaustive_summary": ci_summary,
         "n3_all_m_primary_box2": {
-            "ideals_count": len(small_n3),
+            "ideals_count": len(box2_n3),
             "unordered_pairs_checked": n3_pairs,
             "eq_type_3_count": n3_eq,
             "min_type": n3_min_type,
             "min_mu": n3_min_mu,
+            "thm12_mismatches": n3_thm12_mismatches,
         },
-        "n3_rep_triples": {
-            "ideals_count": len(rep_n3),
+        "n3_box2_triples": {
+            "ideals_count": len(box2_n3),
             "unordered_triples_checked": n3_triples,
             "min_mu": n3_triples_min_mu,
             "min_type": n3_triples_min_type,
@@ -496,19 +518,24 @@ def main():
         "n2_newton_exhaustive": n2_k_summary,
         "bound_table": bound_table,
         "benchmarks": bench_out,
-        "newton_polygon_checks": np_checks,
+        "benchmark_b14_shared_prime": b14_info,
         "rational_kkt_witnesses": kkt_rational,
+        "check_3x4_example": {
+            "mu": len(L_3x4),
+            "mu_lb": thm15_mu_bound(3, 4),
+            "full_supp": fs_3x4,
+            "full_supp_lb": 3,
+        },
     }
     os.makedirs("verify", exist_ok=True)
     with open("verify/results.json", "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=2)
         f.write("\n")
-    print("OK: verify/results.json written cleanly.")
-    print(f"  CI pairs checked: {sum(x['pairs_checked'] for x in ci_summary)}, mismatches: 0")
-    print(f"  n=3 all box-2 pairs: {n3_pairs}, eq3={n3_eq}, min_type={n3_min_type}, min_mu={n3_min_mu}")
-    print(f"  n=3 rep triples: {n3_triples}, min_mu={n3_triples_min_mu}, min_full={n3_triples_min_full}")
-    print(f"  n=2 exhaustive k=2,3: {[x['multisets_checked'] for x in n2_k_summary]}")
-    print(f"  Benchmarks verified: {len(bench_out)}, rational KKT witnesses: {len(kkt_rational)}")
+    print("OK: verify/results.json (v2) written cleanly.")
+    print(f"  CI pairs: {sum(x['pairs_checked'] for x in ci_summary)}, mismatches: 0")
+    print(f"  n=3 box-2: {len(box2_n3)} ideals, {n3_pairs} pairs (eq3={n3_eq}, mm={n3_thm12_mismatches}), {n3_triples} triples (min_mu={n3_triples_min_mu}, min_type={n3_triples_min_type}, min_fs={n3_triples_min_full})")
+    print(f"  n=2 Newton: {[(x['k'], x['multisets_checked'], x['eq_mu_k_plus_1'], x['iff_mismatches']) for x in n2_k_summary]}")
+    print(f"  Benchmarks: B1..B13 + B14 (h=3 shared prime, {b14_info['p_primary_components']} p-primary components)")
 
 
 if __name__ == "__main__":
